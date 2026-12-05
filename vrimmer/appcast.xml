@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
   <channel>
     <title>Vrimmer</title>
-    <link>https://raw.githubusercontent.com/reikomlive/publish/main/vrimmer/appcast.xml</link>
+    <link>https://raw.githubusercontent.com/reikomlive/reikom-store/main/vrimmer/appcast.xml</link>
     <description>Vrimmer updates for the Mac.</description>
     <language>en</language>
   </channel>

@@ -8,6 +8,6 @@ GitHub Releases, tagged `<app>-v<version>` (for example `vrimmer-v0.1.3`).
 
 | App | Update feed |
 | --- | --- |
-| Vrimmer (Mac) | `https://raw.githubusercontent.com/reikomlive/publish/main/vrimmer/appcast.xml` |
+| Vrimmer (Mac) | `https://raw.githubusercontent.com/reikomlive/reikom-store/main/vrimmer/appcast.xml` |
 
 Get the apps on [reikom.org](https://reikom.org).
