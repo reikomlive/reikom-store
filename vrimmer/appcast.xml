@@ -5,5 +5,13 @@
     <link>https://raw.githubusercontent.com/reikomlive/reikom-store/main/vrimmer/appcast.xml</link>
     <description>Vrimmer updates for the Mac.</description>
     <language>en</language>
+    <item>
+      <title>Version 1.1</title>
+      <pubDate>Sat, 05 Dec 2026 17:06:17 GMT</pubDate>
+      <sparkle:version>3</sparkle:version>
+      <sparkle:shortVersionString>1.1</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/reikomlive/reikom-store/releases/download/vrimmer-v1.1/Vrimmer-1.1.zip" type="application/octet-stream" sparkle:edSignature="6kqW4xPxVHQ8XEWYzAMpc/J006+qoxbD9+XMQoeLpWvJvvki1B7aQKupY9nSOmQXcrx1xlh9MMeEsNYTGJ5tCA==" length="21657969" />
+    </item>
   </channel>
 </rss>
