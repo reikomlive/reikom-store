@@ -1,0 +1,205 @@
+{
+ "name": "vrimmer-agent-kit",
+ "version": "1.1.2",
+ "build": "5",
+ "commit": "b0863bbd7361ac77b62518185fdef81f62f6a664",
+ "core_commit": "1e1f4936ee80a30fa3d8c643293fa99b0789093c",
+ "entry": "AGENTS.md",
+ "index": "llms.txt",
+ "cli": {
+  "bundle_path": "../../Helpers/vrimmer",
+  "built_from": "1e1f4936ee80a30fa3d8c643293fa99b0789093c",
+  "version": "1.1.2",
+  "sha256_built": "6b0247b4e30f6593215187558e8479bd882787ecca9c64546466d717753dae6f"
+ },
+ "tools": {
+  "file": "tools.json",
+  "count": 220
+ },
+ "mcp": {
+  "folder": "mcp",
+  "command": "/Applications/Vrimmer.app/Contents/Helpers/vrimmer",
+  "args": [
+   "mcp"
+  ],
+  "clients": {
+   "claude-code": "mcp/claude-code.sh",
+   "claude-desktop": "mcp/claude-desktop.json",
+   "cursor": "mcp/cursor.json",
+   "windsurf": "mcp/windsurf.json",
+   "vscode": "mcp/vscode.json",
+   "codex": "mcp/codex.toml",
+   "gemini": "mcp/gemini-settings.json",
+   "antigravity": "mcp/antigravity.json"
+  }
+ },
+ "python": {
+  "wheel": "python/vrimmer-1.1.2-py3-none-any.whl",
+  "version": "1.1.2"
+ },
+ "ai_tools": {
+  "skill": "ai-tools/SKILL.md",
+  "fills": [
+   "@KIT@",
+   "@CLI@"
+  ]
+ },
+ "skills": [
+  {
+   "name": "vrimmer-corporate-thriller-edit",
+   "path": "skills/vrimmer-corporate-thriller-edit/SKILL.md",
+   "description": "Edit narration-led business and technology documentaries in Vrimmer, in a cinematic collage style with layered portraits, evidence highlights, animated business diagrams and chapter-driven pacing, as studied from MagnatesMedia's Tencent film. Use when an agent connected to Vrimmer through its CLI, MCP or Python is asked for this reference style, a corporate thriller edit, or a matching cue sheet. Builds with Vrimmer's scene templates and edit tools. Not a talking-head overlay or captions-only workflow."
+  },
+  {
+   "name": "vrimmer-creator-explainer-edit",
+   "path": "skills/vrimmer-creator-explainer-edit/SKILL.md",
+   "description": "Edit a talking-head tech or AI explainer in Vrimmer in the clean creator style studied from \"I Let Claude Code Edit My Video. Here's What Happened\": the presenter full frame with tight jump cuts and punch-ins, broken up every few seconds by light, airy motion graphics (white UI cards with soft shadows, a rounded picture-in-picture of the presenter beside real screenshots, chapter \"Part N\" cards, chips, counters, simple bar charts, step cards, words that light up as they are said). Use when an agent connected to Vrimmer through its CLI, MCP or Python is asked to edit someone talking about a product, model, app or tool, to \"copy this editing style\", to make a YouTube tech review, AI news or tutorial edit, or to place screenshots and screen recordings around a presenter. Not for narration-only documentaries (vrimmer-corporate-thriller-edit) or animated explainers with no presenter (vrimmer-explainer-animation)."
+  },
+  {
+   "name": "vrimmer-editing",
+   "path": "skills/vrimmer-editing/SKILL.md",
+   "description": "Edit a narrated product or feature video in Vrimmer in the house style first made for \"The best features of Vrimmer\": motion graphics only, in the product's brand colours on a dark navy page, one short scene per spoken phrase cut on the word, every element entering on its word, the real product icon raised like a tile, real product photos, lines that never cross text, a different whoosh on every cut with sound effects that mean something, a calm curiosity thumbnail, and a 4K Best render. Use when an agent connected to Vrimmer through its CLI, MCP or Python is asked to edit a voiceover or TTS narration into an explainer, a feature tour, a launch or \"best features of\" video, to \"edit it like the Vrimmer features video\", or to make its thumbnail. Not for a presenter on camera (vrimmer-creator-explainer-edit) or the monochrome explainer looks (vrimmer-explainer-animation)."
+  },
+  {
+   "name": "vrimmer-explainer-animation",
+   "path": "skills/vrimmer-explainer-animation/SKILL.md",
+   "description": "Make monochrome explainer animation in Vrimmer, in two looks studied from private references, a glowing white world on near-black (16:9) and minimal white line drawings on pure black (9:16), from the explainer-kit pack's templates, drawings and presets and from Vrimmer's motion tools (paths, morphs, live expressions, parenting, a 2D camera, rolling counters, jointed figures, 3D props). Use when an agent connected to Vrimmer through its CLI, MCP or Python is asked for an animated explainer, a finance or self-improvement style explainer, a glowing or minimal line animation, or a scene such as a ball rolling up a curve, a counter growing, a figure walking, a network of things joined by lines, or a shape morphing. Not for live-action documentary editing (see vrimmer-corporate-thriller-edit)."
+  }
+ ],
+ "docs": [
+  {
+   "path": "docs/guides/AGENTS.md",
+   "title": "Agents: the four routes, live review, rules that catch agents out"
+  },
+  {
+   "path": "docs/guides/CLI.md",
+   "title": "The vrimmer command line: the JSON contract, every command"
+  },
+  {
+   "path": "docs/guides/MCP.md",
+   "title": "The MCP server: connecting clients, profiles, how an agent edits"
+  },
+  {
+   "path": "docs/guides/LIVE_REVIEW.md",
+   "title": "Live editing and review, and approving the final render"
+  },
+  {
+   "path": "docs/guides/PYTHON_SDK.md",
+   "title": "The Python package: Project, Scene, Editor, Template, Timeline"
+  },
+  {
+   "path": "docs/guides/ETTO.md",
+   "title": "Etto, the token-efficient protocol (opt-in)"
+  },
+  {
+   "path": "docs/guides/TOOLS.md",
+   "title": "Every edit and read tool with its arguments (generated)"
+  },
+  {
+   "path": "docs/guides/EFFECTS.md",
+   "title": "Every built-in effect and its settings (generated)"
+  },
+  {
+   "path": "docs/guides/TEMPLATES.md",
+   "title": "Templates (.vrimmertemplate)"
+  },
+  {
+   "path": "docs/guides/PROJECT_FORMAT.md",
+   "title": "The .vrim project file"
+  },
+  {
+   "path": "docs/guides/BLENDER.md",
+   "title": "The Blender bridge and 3D models"
+  },
+  {
+   "path": "docs/guides/STORY_PASS.md",
+   "title": "Story Pass"
+  }
+ ],
+ "unlinked": [
+  "docs/guides/AGENTS.md: RELEASING_MAC.md#the-agent-kit",
+  "docs/guides/AGENTS.md: ../adr/0022-short-clip-and-track-ids.md",
+  "docs/guides/AGENTS.md: ../architecture/RENDER_PARITY.md",
+  "docs/guides/CLI.md: ../planning/LIVE_PLAYBACK_LIMITER.md",
+  "docs/guides/CLI.md: ../adr/0027-render-input-identity.md",
+  "docs/guides/CLI.md: ../adr/0011-plug-ins.md",
+  "docs/guides/CLI.md: ../adr/0025-procedural-strokes.md",
+  "docs/guides/CLI.md: ../adr/0023-inline-rich-text-style-runs.md",
+  "docs/guides/CLI.md: ../adr/0026-effects-on-text-and-shapes.md",
+  "docs/guides/ETTO.md: ../adr/0021-etto-agent-protocol.md",
+  "docs/guides/ETTO.md: ../performance/ETTO_BENCHMARK.md",
+  "docs/guides/ETTO.md: ../adr/0035-the-etto-runtime-is-cpp-in-the-core.md",
+  "docs/guides/ETTO.md: ../adr/0022-short-clip-and-track-ids.md",
+  "docs/guides/MCP.md: ../adr/0022-short-clip-and-track-ids.md",
+  "docs/guides/PYTHON_SDK.md: ../adr/0025-procedural-strokes.md",
+  "skills/vrimmer-editing/SKILL.md: scripts/"
+ ],
+ "files": [
+  "AGENTS.md",
+  "ai-tools/SKILL.md",
+  "docs/guides/AGENTS.md",
+  "docs/guides/BLENDER.md",
+  "docs/guides/CLI.md",
+  "docs/guides/EFFECTS.md",
+  "docs/guides/ETTO.md",
+  "docs/guides/LIVE_REVIEW.md",
+  "docs/guides/MCP.md",
+  "docs/guides/PROJECT_FORMAT.md",
+  "docs/guides/PYTHON_SDK.md",
+  "docs/guides/STORY_PASS.md",
+  "docs/guides/TEMPLATES.md",
+  "docs/guides/TOOLS.md",
+  "llms.txt",
+  "mcp/README.md",
+  "mcp/antigravity.json",
+  "mcp/claude-code.sh",
+  "mcp/claude-desktop.json",
+  "mcp/codex.toml",
+  "mcp/cursor.json",
+  "mcp/gemini-settings.json",
+  "mcp/vscode.json",
+  "mcp/windsurf.json",
+  "python/vrimmer-1.1.2-py3-none-any.whl",
+  "schema/vrimmer-project-1.0.0.schema.json",
+  "schema/vrimmer-project-1.1.0.schema.json",
+  "schema/vrimmer-project-1.2.0.schema.json",
+  "skills/vrimmer-corporate-thriller-edit/SKILL.md",
+  "skills/vrimmer-corporate-thriller-edit/agents/openai.yaml",
+  "skills/vrimmer-corporate-thriller-edit/references/cue-sheet-example.md",
+  "skills/vrimmer-corporate-thriller-edit/references/reference-study.md",
+  "skills/vrimmer-corporate-thriller-edit/references/scene-templates.md",
+  "skills/vrimmer-corporate-thriller-edit/references/two-and-a-half-d.md",
+  "skills/vrimmer-corporate-thriller-edit/references/visual-language.md",
+  "skills/vrimmer-corporate-thriller-edit/references/vrimmer-production.md",
+  "skills/vrimmer-corporate-thriller-edit/scripts/assemble.py",
+  "skills/vrimmer-creator-explainer-edit/SKILL.md",
+  "skills/vrimmer-creator-explainer-edit/agents/openai.yaml",
+  "skills/vrimmer-creator-explainer-edit/references/production.md",
+  "skills/vrimmer-creator-explainer-edit/references/scene-recipes.md",
+  "skills/vrimmer-creator-explainer-edit/references/style.md",
+  "skills/vrimmer-creator-explainer-edit/scripts/example_build_scenes.py",
+  "skills/vrimmer-creator-explainer-edit/scripts/example_build_talk.py",
+  "skills/vrimmer-creator-explainer-edit/scripts/kit.py",
+  "skills/vrimmer-editing/SKILL.md",
+  "skills/vrimmer-editing/references/production.md",
+  "skills/vrimmer-editing/references/style.md",
+  "skills/vrimmer-editing/scripts/build.py",
+  "skills/vrimmer-editing/scripts/cut_white_background.swift",
+  "skills/vrimmer-editing/scripts/kit.py",
+  "skills/vrimmer-editing/scripts/paint_logo_white.swift",
+  "skills/vrimmer-editing/scripts/replace.py",
+  "skills/vrimmer-editing/scripts/scenes.py",
+  "skills/vrimmer-editing/scripts/sfx.py",
+  "skills/vrimmer-editing/scripts/thumbnail.py",
+  "skills/vrimmer-editing/scripts/whoosh_pool.json",
+  "skills/vrimmer-explainer-animation/SKILL.md",
+  "skills/vrimmer-explainer-animation/agents/openai.yaml",
+  "skills/vrimmer-explainer-animation/references/building-blocks.md",
+  "skills/vrimmer-explainer-animation/references/kit.md",
+  "skills/vrimmer-explainer-animation/references/style-guide.md",
+  "skills/vrimmer-explainer-animation/scripts/assemble.py",
+  "skills/vrimmer-explainer-animation/scripts/scenes/walk-to-goal.vrimmertemplate",
+  "tools.json",
+  "manifest.json"
+ ]
+}

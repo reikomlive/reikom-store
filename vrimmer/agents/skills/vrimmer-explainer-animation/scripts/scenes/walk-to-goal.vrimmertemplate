@@ -1,0 +1,61 @@
+{
+  "name": "Walk to the goal",
+  "version": "1.0.0",
+  "description": "The glowing look, written from the edit tools: a figure walks along a dashed ground line toward a stack of coins while a rolling counter climbs above, and a 2D camera follows the walker and pushes in.",
+  "canvasRatio": "16:9",
+  "timing": "scene",
+  "fps": 30,
+  "schema": {
+    "label": {"type": "string", "default": "SAVINGS", "label": "Label"},
+    "to": {"type": "number", "default": 25000, "label": "Counter ends at"},
+    "prefix": {"type": "string", "default": "$", "label": "Before the number"},
+    "duration_ms": {"type": "integer", "default": 5000, "minimum": 2500, "maximum": 30000, "label": "Length", "unit": "seconds"}
+  },
+  "steps": [
+    {"tool": "add_shape", "as": "base", "arguments": {
+      "shape": "vignette", "fill": "#161513", "fill_to": "#030303", "role": "main",
+      "duration_ms": "{{duration_ms}}"}},
+    {"tool": "add_vector_path", "arguments": {
+      "paths": ["M0 0 L1920 0"], "view_box": [0, -1, 1920, 2], "width": 1920, "height": 2,
+      "x": 0.5, "y": 0.78, "stroke": "#FFFFFF88", "stroke_width": 3, "dash": [14, 12],
+      "start": {"ms": 0}, "duration_ms": "{{duration_ms}}", "draw_on_ms": 600}},
+    {"tool": "add_3d_prop", "as": "coins", "arguments": {
+      "kind": "coins", "count": 8, "colors": ["#F4F1EA"], "x": 0.28, "y": 0.235, "scale": 0.32,
+      "rotation_x": -18, "start": {"ms": 0}, "duration_ms": "{{duration_ms}}"}},
+    {"tool": "add_figure", "as": "walker", "arguments": {
+      "pose": "walk", "x": 0.18, "y": 0.78, "height": 300,
+      "start": {"ms": 0}, "duration_ms": "{{duration_ms}}"}},
+    {"tool": "set_keyframe", "arguments": {
+      "clip_id": "$walker", "property": "positionX", "at": {"ms": 0}, "value": 0, "curve": "linear"}},
+    {"tool": "set_keyframe", "arguments": {
+      "clip_id": "$walker", "property": "positionX", "at": {"ms": {"$expr": "round({{duration_ms}} - 600)"}},
+      "value": 0.5}},
+    {"tool": "add_counter", "arguments": {
+      "from": 0, "to": "{{to}}", "prefix": "{{prefix}}", "style": "roll", "font_size": 110,
+      "x": 0.5, "y": 0.22, "start": {"ms": 300},
+      "duration_ms": {"$expr": "round({{duration_ms}} - 1300)"}, "hold_ms": 1000}},
+    {"tool": "add_text_clip", "arguments": {
+      "text": "{{label}}", "x": 0.5, "y": 0.33, "font_size": 34, "color": "#FFFFFFAA",
+      "start": {"ms": 500}, "duration_ms": {"$expr": "round({{duration_ms}} - 500)"}}},
+    {"tool": "add_camera_2d", "as": "cam", "arguments": {
+      "zoom": 1.05, "start": {"ms": 0}, "duration_ms": "{{duration_ms}}"}},
+    {"tool": "set_keyframe", "arguments": {
+      "clip_id": "$cam", "property": "scaleX", "at": {"ms": 0}, "value": 1.05}},
+    {"tool": "set_keyframe", "arguments": {
+      "clip_id": "$cam", "property": "scaleX", "at": {"ms": "{{duration_ms}}"}, "value": 1.3}},
+    {"tool": "set_keyframe", "arguments": {
+      "clip_id": "$cam", "property": "scaleY", "at": {"ms": 0}, "value": 1.05}},
+    {"tool": "set_keyframe", "arguments": {
+      "clip_id": "$cam", "property": "scaleY", "at": {"ms": "{{duration_ms}}"}, "value": 1.3}},
+    {"tool": "set_keyframe", "arguments": {
+      "clip_id": "$cam", "property": "rotation", "at": {"ms": 0}, "value": 0}},
+    {"tool": "set_keyframe", "arguments": {
+      "clip_id": "$cam", "property": "rotation", "at": {"ms": "{{duration_ms}}"}, "value": -3}},
+    {"tool": "add_adjustment_layer", "as": "look", "arguments": {
+      "start": {"ms": 0}, "duration_ms": "{{duration_ms}}"}},
+    {"tool": "set_effect", "arguments": {
+      "clip_ids": ["$look"], "effect": "glow", "settings": {"amount": 0.7, "radius": 0.4}}},
+    {"tool": "set_effect", "arguments": {
+      "clip_ids": ["$look"], "effect": "film_grain", "settings": {"amount": 0.18}}}
+  ]
+}

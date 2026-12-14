@@ -1,0 +1,4 @@
+interface:
+  display_name: "Creator Explainer Editing in Vrimmer"
+  short_description: "Talking-head tech explainers with clean light motion graphics"
+  default_prompt: "Use $vrimmer-creator-explainer-edit to edit this talking-head footage, screenshots and recordings into a clean creator explainer in Vrimmer."

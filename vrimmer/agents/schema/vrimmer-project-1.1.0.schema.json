@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vrimmer.app/schema/vrimmer-project-1.1.0.schema.json",
+  "title": "Vrimmer project",
+  "description": "Native .vrimmer project file. Unknown properties are allowed everywhere and must be preserved by tools that rewrite the file.",
+  "type": "object",
+  "required": ["format", "schema_version", "project", "assets", "timeline"],
+  "properties": {
+    "format": { "const": "vrimmer" },
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "generator": {
+      "type": "object",
+      "properties": { "app": { "type": "string" }, "version": { "type": "string" } }
+    },
+    "project": { "$ref": "#/$defs/project" },
+    "assets": { "type": "array", "items": { "$ref": "#/$defs/asset" } },
+    "timeline": { "$ref": "#/$defs/timeline" },
+    "metadata": { "type": "object" }
+  },
+  "$defs": {
+    "positiveInteger": { "type": "integer", "exclusiveMinimum": 0 },
+    "nonNegativeInteger": { "type": "integer", "minimum": 0 },
+    "frameRate": {
+      "type": "object",
+      "description": "Exact rational rate. 30000/1001 is 29.97 NTSC.",
+      "required": ["numerator", "denominator"],
+      "properties": {
+        "numerator": { "$ref": "#/$defs/positiveInteger" },
+        "denominator": { "$ref": "#/$defs/positiveInteger" }
+      }
+    },
+    "project": {
+      "type": "object",
+      "required": ["id", "name", "frame_rate"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" },
+        "updated_at": { "type": "string", "format": "date-time" },
+        "frame_rate": { "$ref": "#/$defs/frameRate" },
+        "resolution": {
+          "type": "object",
+          "description": "preset is the export bucket. width and height follow from preset and canvas_aspect_ratio; a file giving only width and height sets both.",
+          "properties": {
+            "preset": { "enum": ["720p", "1080p", "4K"] },
+            "width": { "$ref": "#/$defs/positiveInteger" },
+            "height": { "$ref": "#/$defs/positiveInteger" }
+          }
+        },
+        "canvas_aspect_ratio": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+        "settings": { "type": "object" },
+        "metadata": { "type": "object" }
+      }
+    },
+    "asset": {
+      "type": "object",
+      "required": ["id", "kind", "path"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "kind": { "enum": ["video", "audio", "image", "lut", "file"] },
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Relative to the project file with forward slashes, or absolute."
+        },
+        "source_clock": {
+          "type": "object",
+          "properties": { "ticksPerSecond": { "$ref": "#/$defs/positiveInteger" } }
+        },
+        "duration_ticks": { "$ref": "#/$defs/nonNegativeInteger" },
+        "frame_rate": { "$ref": "#/$defs/frameRate" }
+      }
+    },
+    "timeline": {
+      "type": "object",
+      "required": ["timelineClock", "tracks"],
+      "properties": {
+        "version": { "type": "integer", "description": "Version of the track and clip layout." },
+        "timelineClock": {
+          "type": "object",
+          "description": "All timeline*Ticks values count this clock. It must be divisible by 1000 and by the frame-rate numerator.",
+          "required": ["ticksPerSecond"],
+          "properties": { "ticksPerSecond": { "$ref": "#/$defs/positiveInteger" } }
+        },
+        "tracks": { "type": "array", "items": { "$ref": "#/$defs/track" } },
+        "keyframes": { "type": "array", "items": { "$ref": "#/$defs/keyframe" } }
+      }
+    },
+    "track": {
+      "type": "object",
+      "description": "Listed topmost layer first.",
+      "required": ["id", "type", "clips"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "type": { "enum": ["video", "audio", "text", "effect"] },
+        "role": { "enum": ["standard", "overlay", "subtitle", "music", "effects"] },
+        "label": { "type": "string" },
+        "isMuted": { "type": "boolean" },
+        "isLocked": { "type": "boolean" },
+        "isSolo": { "type": "boolean" },
+        "isHidden": { "type": "boolean" },
+        "clips": { "type": "array", "items": { "$ref": "#/$defs/clip" } }
+      }
+    },
+    "clip": {
+      "type": "object",
+      "description": "Clips on one track may not overlap. Visual, text and audio fields are optional and default when absent.",
+      "required": [
+        "id",
+        "type",
+        "timelineStartTicks",
+        "timelineDurationTicks",
+        "sourceDurationTicks",
+        "trimStartTicks",
+        "trimEndTicks"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "type": { "enum": ["video", "audio", "image", "text", "lut", "subtitle"] },
+        "asset_id": { "type": "string" },
+        "original_asset_id": { "type": "string", "description": "The unprocessed source of a denoised, reversed or voice-effected clip." },
+        "cover_asset_id": { "type": "string" },
+        "timelineStartTicks": { "$ref": "#/$defs/nonNegativeInteger" },
+        "timelineDurationTicks": { "$ref": "#/$defs/positiveInteger" },
+        "sourceDurationTicks": { "$ref": "#/$defs/nonNegativeInteger" },
+        "trimStartTicks": { "$ref": "#/$defs/nonNegativeInteger" },
+        "trimEndTicks": { "$ref": "#/$defs/positiveInteger" },
+        "sourceClock": {
+          "type": "object",
+          "description": "All source tick values count this clock.",
+          "properties": { "ticksPerSecond": { "$ref": "#/$defs/positiveInteger" } }
+        },
+        "sourceFrameRate": {
+          "oneOf": [{ "$ref": "#/$defs/frameRate" }, { "type": "null" }]
+        },
+        "speed": { "type": "number", "exclusiveMinimum": 0 },
+        "linkedClipId": { "type": ["string", "null"] },
+        "groupId": { "type": ["string", "null"] },
+        "linkId": { "type": ["string", "null"] }
+      }
+    },
+    "keyframe": {
+      "type": "object",
+      "required": ["id", "clipId", "timelineTicks", "values"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "clipId": { "type": "string", "minLength": 1 },
+        "timelineTicks": { "$ref": "#/$defs/nonNegativeInteger" },
+        "values": { "type": "object" },
+        "properties": {
+          "type": "array",
+          "description": "The values this key sets. Absent means all of them.",
+          "items": { "type": "string" }
+        },
+        "curves": {
+          "type": "object",
+          "description": "Curve to the next key for individual properties, overriding values.easing.",
+          "additionalProperties": { "type": "string" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Corporate Thriller Editing in Vrimmer"
+  short_description: "Cinematic business documentaries, built with Vrimmer templates"
+  default_prompt: "Use $vrimmer-corporate-thriller-edit to edit this narration and footage into a corporate thriller documentary in Vrimmer."

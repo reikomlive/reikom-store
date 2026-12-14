@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "vrimmer": {
+      "command": "/Applications/Vrimmer.app/Contents/Helpers/vrimmer",
+      "args": ["mcp"]
+    }
+  }
+}

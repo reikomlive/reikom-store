@@ -1,0 +1,4 @@
+interface:
+  display_name: "Explainer Animation in Vrimmer"
+  short_description: "Glowing or minimal line explainers, built from Vrimmer's explainer kit and motion tools"
+  default_prompt: "Use $vrimmer-explainer-animation to turn this script into a glowing monochrome explainer animation in Vrimmer."

@@ -1,0 +1,33 @@
+# Vrimmer
+
+> Video editor for macOS on Apple silicon that AI agents edit through one validated edit API (220 tools): Etto, MCP, the `vrimmer` CLI and Python. Version 1.1.2. Read AGENTS.md first: ask the user which route, and render only with the approved revision token.
+
+## Start
+
+- [AGENTS.md](AGENTS.md): start here: routes, connecting, the approval rules, skills
+- [manifest.json](manifest.json): version, build, commit and every file, for programs
+- [tools.json](tools.json): every tool and its JSON Schema, from this build's CLI
+- [mcp/README.md](mcp/README.md): MCP setups for common clients
+- [python/vrimmer-1.1.2-py3-none-any.whl](python/vrimmer-1.1.2-py3-none-any.whl): the Python package
+
+## Guides
+
+- [docs/guides/AGENTS.md](docs/guides/AGENTS.md): Agents: the four routes, live review, rules that catch agents out
+- [docs/guides/CLI.md](docs/guides/CLI.md): The vrimmer command line: the JSON contract, every command
+- [docs/guides/MCP.md](docs/guides/MCP.md): The MCP server: connecting clients, profiles, how an agent edits
+- [docs/guides/LIVE_REVIEW.md](docs/guides/LIVE_REVIEW.md): Live editing and review, and approving the final render
+- [docs/guides/PYTHON_SDK.md](docs/guides/PYTHON_SDK.md): The Python package: Project, Scene, Editor, Template, Timeline
+- [docs/guides/ETTO.md](docs/guides/ETTO.md): Etto, the token-efficient protocol (opt-in)
+- [docs/guides/TOOLS.md](docs/guides/TOOLS.md): Every edit and read tool with its arguments (generated)
+- [docs/guides/EFFECTS.md](docs/guides/EFFECTS.md): Every built-in effect and its settings (generated)
+- [docs/guides/TEMPLATES.md](docs/guides/TEMPLATES.md): Templates (.vrimmertemplate)
+- [docs/guides/PROJECT_FORMAT.md](docs/guides/PROJECT_FORMAT.md): The .vrim project file
+- [docs/guides/BLENDER.md](docs/guides/BLENDER.md): The Blender bridge and 3D models
+- [docs/guides/STORY_PASS.md](docs/guides/STORY_PASS.md): Story Pass
+
+## Skills
+
+- [vrimmer-corporate-thriller-edit](skills/vrimmer-corporate-thriller-edit/SKILL.md): Edit narration-led business and technology documentaries in Vrimmer, in a cinematic collage style with layered portraits, evidence highlights, animated business diagrams and chapter-driven pacing, as studied from MagnatesMedia's Tencent film.
+- [vrimmer-creator-explainer-edit](skills/vrimmer-creator-explainer-edit/SKILL.md): Edit a talking-head tech or AI explainer in Vrimmer in the clean creator style studied from "I Let Claude Code Edit My Video. Here's What Happened": the presenter full frame with tight jump cuts and punch-ins, broken up every few seconds by light, airy motion graphics (white UI cards with soft shadows, a rounded picture-in-picture of the presenter beside real screenshots, chapter "Part N" cards, chips, counters, simple bar charts, step cards, words that light up as they are said).
+- [vrimmer-editing](skills/vrimmer-editing/SKILL.md): Edit a narrated product or feature video in Vrimmer in the house style first made for "The best features of Vrimmer": motion graphics only, in the product's brand colours on a dark navy page, one short scene per spoken phrase cut on the word, every element entering on its word, the real product icon raised like a tile, real product photos, lines that never cross text, a different whoosh on every cut with sound effects that mean something, a calm curiosity thumbnail, and a 4K Best render.
+- [vrimmer-explainer-animation](skills/vrimmer-explainer-animation/SKILL.md): Make monochrome explainer animation in Vrimmer, in two looks studied from private references, a glowing white world on near-black (16:9) and minimal white line drawings on pure black (9:16), from the explainer-kit pack's templates, drawings and presets and from Vrimmer's motion tools (paths, morphs, live expressions, parenting, a 2D camera, rolling counters, jointed figures, 3D props).
