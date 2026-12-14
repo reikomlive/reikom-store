@@ -13,5 +13,13 @@
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
       <enclosure url="https://github.com/reikomlive/reikom-store/releases/download/vrimmer-v1.1/Vrimmer-1.1.zip" type="application/octet-stream" sparkle:edSignature="6kqW4xPxVHQ8XEWYzAMpc/J006+qoxbD9+XMQoeLpWvJvvki1B7aQKupY9nSOmQXcrx1xlh9MMeEsNYTGJ5tCA==" length="21657969" />
     </item>
+    <item>
+      <title>Version 1.1.2</title>
+      <pubDate>Mon, 14 Dec 2026 12:08:29 GMT</pubDate>
+      <sparkle:version>5</sparkle:version>
+      <sparkle:shortVersionString>1.1.2</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/reikomlive/reikom-store/releases/download/vrimmer-v1.1.2/Vrimmer-1.1.2.zip" type="application/octet-stream" sparkle:edSignature="bUClOtP08VS46xtrTauaLX4HYZeUV1zkjikZ5XwrSN6HoTrk+M9NK7hCS7oaiao4SDPIidSobKphSF+8Y+MQDA==" length="37337818" />
+    </item>
   </channel>
 </rss>
