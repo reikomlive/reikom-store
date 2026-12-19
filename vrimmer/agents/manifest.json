@@ -1,20 +1,20 @@
 {
  "name": "vrimmer-agent-kit",
- "version": "1.1.2",
- "build": "5",
- "commit": "b0863bbd7361ac77b62518185fdef81f62f6a664",
- "core_commit": "1e1f4936ee80a30fa3d8c643293fa99b0789093c",
+ "version": "1.1.3",
+ "build": "6",
+ "commit": "55e147b92a2de85ee1cb4cb132daa3d5648b5da0",
+ "core_commit": "2e4b684a49189389108104dbfec7654d1554d147",
  "entry": "AGENTS.md",
  "index": "llms.txt",
  "cli": {
   "bundle_path": "../../Helpers/vrimmer",
-  "built_from": "1e1f4936ee80a30fa3d8c643293fa99b0789093c",
-  "version": "1.1.2",
-  "sha256_built": "6b0247b4e30f6593215187558e8479bd882787ecca9c64546466d717753dae6f"
+  "built_from": "2e4b684a49189389108104dbfec7654d1554d147",
+  "version": "1.1.3",
+  "sha256_built": "e463d18003de74ed276dfe084280c09e9399ce1ae629495bf9d323a5e4721453"
  },
  "tools": {
   "file": "tools.json",
-  "count": 220
+  "count": 274
  },
  "mcp": {
   "folder": "mcp",
@@ -34,8 +34,8 @@
   }
  },
  "python": {
-  "wheel": "python/vrimmer-1.1.2-py3-none-any.whl",
-  "version": "1.1.2"
+  "wheel": "python/vrimmer-1.1.3-py3-none-any.whl",
+  "version": "1.1.3"
  },
  "ai_tools": {
   "skill": "ai-tools/SKILL.md",
@@ -112,6 +112,22 @@
    "title": "The Blender bridge and 3D models"
   },
   {
+   "path": "docs/guides/CREATOR_FINISH.md",
+   "title": "Creator Finish"
+  },
+  {
+   "path": "docs/guides/KENR_SHADING_GRAPHS.md",
+   "title": "Kenr Shading Graphs"
+  },
+  {
+   "path": "docs/guides/KEYFRAMING.md",
+   "title": "Keyframing"
+  },
+  {
+   "path": "docs/guides/PAINT_AND_RETOUCH.md",
+   "title": "Paint And Retouch"
+  },
+  {
    "path": "docs/guides/STORY_PASS.md",
    "title": "Story Pass"
   }
@@ -120,16 +136,33 @@
   "docs/guides/AGENTS.md: RELEASING_MAC.md#the-agent-kit",
   "docs/guides/AGENTS.md: ../adr/0022-short-clip-and-track-ids.md",
   "docs/guides/AGENTS.md: ../architecture/RENDER_PARITY.md",
+  "docs/guides/CLI.md: ../adr/0041-headless-linux-core.md",
   "docs/guides/CLI.md: ../planning/LIVE_PLAYBACK_LIMITER.md",
+  "docs/guides/CLI.md: ../performance/EXPORT_PREFLIGHT_DIAGNOSTICS.md",
   "docs/guides/CLI.md: ../adr/0027-render-input-identity.md",
   "docs/guides/CLI.md: ../adr/0011-plug-ins.md",
   "docs/guides/CLI.md: ../adr/0025-procedural-strokes.md",
   "docs/guides/CLI.md: ../adr/0023-inline-rich-text-style-runs.md",
   "docs/guides/CLI.md: ../adr/0026-effects-on-text-and-shapes.md",
+  "docs/guides/CREATOR_FINISH.md: ../../apple-native/Tests/VrimmerTests/ProjectImportExportTests.swift",
+  "docs/guides/CREATOR_FINISH.md: ../../vrimmer_core/tests/data/edits/_starts/blank.vrim",
+  "docs/guides/CREATOR_FINISH.md: ../../HANDOFF.md",
   "docs/guides/ETTO.md: ../adr/0021-etto-agent-protocol.md",
   "docs/guides/ETTO.md: ../performance/ETTO_BENCHMARK.md",
   "docs/guides/ETTO.md: ../adr/0035-the-etto-runtime-is-cpp-in-the-core.md",
+  "docs/guides/ETTO.md: ../adr/0036-the-monitor-previews-a-read-only-snapshot.md",
   "docs/guides/ETTO.md: ../adr/0022-short-clip-and-track-ids.md",
+  "docs/guides/ETTO.md: ../../vrimmer_core/src/etto/vrimmer_etto_operations.cpp",
+  "docs/guides/ETTO.md: ../../vrimmer_core/src/etto/vrimmer_etto_context.cpp",
+  "docs/guides/ETTO.md: ../../vrimmer_core/tests/tools/etto_golden_runner.cpp",
+  "docs/guides/ETTO.md: ../../vrimmer_core/src/etto/vrimmer_etto_catalog.inc",
+  "docs/guides/ETTO.md: ../../vrimmer_core/tests/tools/etto_golden_runner.cpp",
+  "docs/guides/ETTO.md: ../../vrimmer_core/tests/tools/etto_speed_check.cpp",
+  "docs/guides/ETTO.md: ../performance/ETTO_BENCHMARK.md",
+  "docs/guides/ETTO.md: ../../vrimmer_core/tests/tools/mcp_golden_runner.cpp",
+  "docs/guides/ETTO.md: ../../vrimmer_core/include/vrimmer_mcp.h",
+  "docs/guides/KENR_SHADING_GRAPHS.md: ../../apple-native/App/Inspector/KenrGraphLooks.json",
+  "docs/guides/KEYFRAMING.md: ../../vrimmer_core/include/vrimmer_key_graph.h",
   "docs/guides/MCP.md: ../adr/0022-short-clip-and-track-ids.md",
   "docs/guides/PYTHON_SDK.md: ../adr/0025-procedural-strokes.md",
   "skills/vrimmer-editing/SKILL.md: scripts/"
@@ -140,10 +173,14 @@
   "docs/guides/AGENTS.md",
   "docs/guides/BLENDER.md",
   "docs/guides/CLI.md",
+  "docs/guides/CREATOR_FINISH.md",
   "docs/guides/EFFECTS.md",
   "docs/guides/ETTO.md",
+  "docs/guides/KENR_SHADING_GRAPHS.md",
+  "docs/guides/KEYFRAMING.md",
   "docs/guides/LIVE_REVIEW.md",
   "docs/guides/MCP.md",
+  "docs/guides/PAINT_AND_RETOUCH.md",
   "docs/guides/PROJECT_FORMAT.md",
   "docs/guides/PYTHON_SDK.md",
   "docs/guides/STORY_PASS.md",
@@ -159,7 +196,7 @@
   "mcp/gemini-settings.json",
   "mcp/vscode.json",
   "mcp/windsurf.json",
-  "python/vrimmer-1.1.2-py3-none-any.whl",
+  "python/vrimmer-1.1.3-py3-none-any.whl",
   "schema/vrimmer-project-1.0.0.schema.json",
   "schema/vrimmer-project-1.1.0.schema.json",
   "schema/vrimmer-project-1.2.0.schema.json",

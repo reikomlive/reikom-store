@@ -1,11 +1,11 @@
-# Vrimmer 1.1.2 for AI agents: start here
+# Vrimmer 1.1.3 for AI agents: start here
 
 Vrimmer is a video editor for macOS on Apple silicon (Metal; no FFmpeg). Agents
 edit with it through four routes that all go through one validated edit API:
-220 edit and read tools, each edit checked and undoable as one step.
+274 edit and read tools, each edit checked and undoable as one step.
 Projects are `.vrim` files; the app opens exactly what the command line saves.
 
-This kit came with Vrimmer 1.1.2 (build 5). Paths below are
+This kit came with Vrimmer 1.1.3 (build 6). Paths below are
 relative to this folder, `Vrimmer.app/Contents/Resources/agents/`. To see
 where everything is on this Mac, whether the editor is running, and whether
 the CLI is on PATH, run:
@@ -26,7 +26,7 @@ Before your first edit in a conversation, ask the user which route to use: show 
 
 | Route | Good for | Trade-off | Connect |
 | --- | --- | --- | --- |
-| Etto | Token-efficient batches of edits on the open project: compact ECCL plans, small scoped reads, one-line replies, the plan staged, checked and committed as one undo step | Experimental and opt-in; a narrower set of edits (moves, opacity, fades, audio mix, clip properties, effects, model-free workflows), no templates, new media or rendering | MCP with `vrimmer mcp --etto`; the app started with `VRIMMER_ETTO=1` |
+| Etto | Token-efficient batches of edits on the open project: compact ECCL plans, small scoped reads, one-line replies, the plan staged, checked and committed as one undo step | Experimental and opt-in; every edit tool and command of the command line, most described a family at a time on request; rendering and file commands need extra grants | MCP with `vrimmer mcp --etto`; the app started with `VRIMMER_ETTO=1` |
 | MCP tools | The full edit vocabulary on the project open in the app: every edit tool, templates, media analysis, footage search, review comments, with the user approving each plan or watching Live edits | The most context per turn: every tool definition (about 13.6 KB) is read again on each model turn | Already connected for Claude Code, Codex, Antigravity, Gemini CLI; others: [mcp/](mcp/README.md) |
 | CLI (vrimmer) | Working on .vrim files with or without the app, and the only route that renders, exports and draws frames and contact sheets so the agent can look at its work; batch edits and media tools | No approval dialog: edits save straight to the project (still validated and undoable); each call starts a process | `vrimmer` (the app's `Contents/Helpers/vrimmer`); rendering needs this Mac |
 | Python (vrimmer package) | Building plans and scenes in code: loops, generated steps, reusable style kits, scripts the user keeps | Wraps the CLI, so it has the CLI's reach plus Python; one more layer to install | `pip install` the wheel in [python/](python/); it uses the CLI |
@@ -59,7 +59,7 @@ Etto agents use `["mcp", "--etto"]` (the app must run with `VRIMMER_ETTO=1`).
 **Python.** Install the package from this kit; it finds the CLI in the app:
 
 ```bash
-python3 -m pip install "/Applications/Vrimmer.app/Contents/Resources/agents/python/vrimmer-1.1.2-py3-none-any.whl"
+python3 -m pip install "/Applications/Vrimmer.app/Contents/Resources/agents/python/vrimmer-1.1.3-py3-none-any.whl"
 ```
 
 ## 3. The approval rules
@@ -114,6 +114,10 @@ skills (for Claude Code, copy the folder into `~/.claude/skills/`).
 - [TEMPLATES.md](docs/guides/TEMPLATES.md): Templates (.vrimmertemplate)
 - [PROJECT_FORMAT.md](docs/guides/PROJECT_FORMAT.md): The .vrim project file
 - [BLENDER.md](docs/guides/BLENDER.md): The Blender bridge and 3D models
+- [CREATOR_FINISH.md](docs/guides/CREATOR_FINISH.md): Creator Finish
+- [KENR_SHADING_GRAPHS.md](docs/guides/KENR_SHADING_GRAPHS.md): Kenr Shading Graphs
+- [KEYFRAMING.md](docs/guides/KEYFRAMING.md): Keyframing
+- [PAINT_AND_RETOUCH.md](docs/guides/PAINT_AND_RETOUCH.md): Paint And Retouch
 - [STORY_PASS.md](docs/guides/STORY_PASS.md): Story Pass
 
 ## What is in this kit
@@ -129,4 +133,4 @@ skills (for Claude Code, copy the folder into `~/.claude/skills/`).
 | `mcp/` | MCP setups for Claude Code, Claude Desktop, Cursor, Windsurf, VS Code, Codex, Gemini CLI and Antigravity |
 | `python/` | The `vrimmer` Python package, as a wheel |
 | `schema/` | The `.vrim` JSON Schema |
-| `../../Helpers/vrimmer` | The CLI, built from the same commit (1e1f4936ee80) |
+| `../../Helpers/vrimmer` | The CLI, built from the same commit (2e4b684a4918) |

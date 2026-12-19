@@ -3,9 +3,9 @@ name: vrimmer
 description: Edit video in Vrimmer, the video editor installed on this Mac, through its MCP tools, its `vrimmer` command line or its Python package. Use when the user asks to cut, caption, animate, grade, review or render a video or a .vrim project, or names Vrimmer.
 ---
 
-# Vrimmer 1.1.2
+# Vrimmer 1.1.3
 
-Vrimmer is a native video editor for macOS and iOS. Projects are `.vrim` files; the app opens exactly what its tools save. Every edit goes through one validated, undoable edit API (220 tools).
+Vrimmer is a native video editor for macOS and iOS. Projects are `.vrim` files; the app opens exactly what its tools save. Every edit goes through one validated, undoable edit API (274 tools).
 
 Read the full guide before your first edit: `@KIT@/AGENTS.md`. Run `@CLI@ agents` for where everything is on this Mac, or `@CLI@ guide` for the command line.
 
@@ -13,10 +13,10 @@ Read the full guide before your first edit: `@KIT@/AGENTS.md`. Run `@CLI@ agents
 
 Before your first edit, ask the user which way to edit and recommend one:
 
-1. **Etto**: fewest tokens, the open project, a narrower set of edits.
+1. **Etto**: fewest tokens, every edit tool and command on the open project, experimental.
 2. **MCP tools**: every edit on the open project, with the user's approval. The app connects Claude Code, Codex, Antigravity and the Gemini CLI by itself while External agents is on; other clients run `@CLI@ mcp` as a stdio server.
 3. **CLI** (`@CLI@`): project files; the only route that renders and shows frames.
-4. **Python** (`pip install @KIT@/python/vrimmer-1.1.2-py3-none-any.whl`): edits built in code, on top of the CLI.
+4. **Python** (`pip install @KIT@/python/vrimmer-1.1.3-py3-none-any.whl`): edits built in code, on top of the CLI.
 
 Skip the question if the user already chose.
 
@@ -32,4 +32,4 @@ Skip the question if the user already chose.
 
 The kit at `@KIT@` holds the guides (`docs/guides/`), Vrimmer's editing skills (`skills/`), MCP setups for common clients (`mcp/`) and the tool list (`tools.json`).
 
-<!-- Installed by Vrimmer 1.1.2. Vrimmer refreshes this file when it updates and removes it with "Remove from AI Tools"; edit it and Vrimmer leaves it alone. -->
+<!-- Installed by Vrimmer 1.1.3. Vrimmer refreshes this file when it updates and removes it with "Remove from AI Tools"; edit it and Vrimmer leaves it alone. -->

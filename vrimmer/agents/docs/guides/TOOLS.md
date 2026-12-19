@@ -2,15 +2,15 @@
 
 # Edit tools
 
-Every edit in Vrimmer goes through one of these 220 tools: from the app, the AI agent, the CLI (`vrimmer do`, `vrimmer edit`), MCP and Python. 28 only read; the other 192 change the project. How to call them is in [CLI.md](CLI.md) and [AGENTS.md](AGENTS.md). `vrimmer tools <name>` prints one tool's full JSON Schema.
+Every edit in Vrimmer goes through one of these 274 tools: from the app, the AI agent, the CLI (`vrimmer do`, `vrimmer edit`), MCP and Python. 36 only read; the other 238 change the project. How to call them is in [CLI.md](CLI.md) and [AGENTS.md](AGENTS.md). `vrimmer tools <name>` prints one tool's full JSON Schema.
 
 Times are `{"ms": N}` or `{"frames": N}` where a tool asks for a start or a moment; arguments named `*_ms` take a plain number of milliseconds.
 
 ## Contents
 
-**Read:** [`list_effects`](#list_effects), [`list_motion_presets`](#list_motion_presets), [`get_keyframes`](#get_keyframes), [`get_timeline`](#get_timeline), [`list_clips`](#list_clips), [`inspect_source_color`](#inspect_source_color), [`get_clip`](#get_clip), [`list_comments`](#list_comments), [`list_compositions`](#list_compositions), [`get_composition`](#get_composition), [`list_stroke_presets`](#list_stroke_presets), [`get_character`](#get_character), [`list_lens_presets`](#list_lens_presets), [`list_materials`](#list_materials), [`get_material`](#get_material), [`list_material_presets`](#list_material_presets), [`list_light_rigs`](#list_light_rigs), [`get_environment`](#get_environment), [`list_behaviors`](#list_behaviors), [`get_behaviors`](#get_behaviors), [`list_recipes`](#list_recipes), [`list_behavior_operations`](#list_behavior_operations), [`get_object`](#get_object), [`list_blocks`](#list_blocks), [`list_modifiers`](#list_modifiers), [`get_mesh`](#get_mesh), [`list_mesh_elements`](#list_mesh_elements), [`list_mesh_operators`](#list_mesh_operators)
+**Read:** [`list_effects`](#list_effects), [`list_motion_presets`](#list_motion_presets), [`get_keyframes`](#get_keyframes), [`get_timeline`](#get_timeline), [`list_clips`](#list_clips), [`inspect_source_color`](#inspect_source_color), [`get_clip`](#get_clip), [`list_comments`](#list_comments), [`list_compositions`](#list_compositions), [`get_composition`](#get_composition), [`list_stroke_presets`](#list_stroke_presets), [`get_character`](#get_character), [`list_lens_presets`](#list_lens_presets), [`list_materials`](#list_materials), [`get_material`](#get_material), [`list_material_presets`](#list_material_presets), [`list_light_rigs`](#list_light_rigs), [`get_environment`](#get_environment), [`list_behaviors`](#list_behaviors), [`get_behaviors`](#get_behaviors), [`list_recipes`](#list_recipes), [`list_behavior_operations`](#list_behavior_operations), [`get_object`](#get_object), [`list_blocks`](#list_blocks), [`list_modifiers`](#list_modifiers), [`get_mesh`](#get_mesh), [`list_mesh_elements`](#list_mesh_elements), [`list_mesh_operators`](#list_mesh_operators), [`list_color_tools`](#list_color_tools), [`export_lut`](#export_lut), [`list_audio_effects`](#list_audio_effects), [`get_audio_mix`](#get_audio_mix), [`list_grade_versions`](#list_grade_versions), [`export_still`](#export_still), [`list_shared_grades`](#list_shared_grades), [`get_strokes`](#get_strokes)
 
-**Edit:** [`set_effect`](#set_effect), [`set_color_curve`](#set_color_curve), [`move_effect`](#move_effect), [`remove_effect`](#remove_effect), [`set_mask`](#set_mask), [`add_mask`](#add_mask), [`remove_mask`](#remove_mask), [`set_color`](#set_color), [`auto_color`](#auto_color), [`set_layer_3d`](#set_layer_3d), [`set_surface`](#set_surface), [`group_3d`](#group_3d), [`add_camera`](#add_camera), [`add_light`](#add_light), [`set_camera`](#set_camera), [`set_track_matte`](#set_track_matte), [`set_blend_mode`](#set_blend_mode), [`set_keyframe`](#set_keyframe), [`remove_keyframe`](#remove_keyframe), [`set_keyframe_curve`](#set_keyframe_curve), [`apply_animation_preset`](#apply_animation_preset), [`apply_motion_preset`](#apply_motion_preset), [`clear_motion_effects`](#clear_motion_effects), [`split_clips`](#split_clips), [`trim_clip`](#trim_clip), [`ripple_trim_clip`](#ripple_trim_clip), [`move_clips`](#move_clips), [`nudge_clips`](#nudge_clips), [`delete_clips`](#delete_clips), [`ripple_delete_clips`](#ripple_delete_clips), [`duplicate_clips`](#duplicate_clips), [`loop_clip`](#loop_clip), [`slip_clip`](#slip_clip), [`slide_clip`](#slide_clip), [`roll_edit`](#roll_edit), [`swap_clips`](#swap_clips), [`align_clips`](#align_clips), [`group_clips`](#group_clips), [`ungroup_clips`](#ungroup_clips), [`link_clips`](#link_clips), [`unlink_clips`](#unlink_clips), [`set_clip_properties`](#set_clip_properties), [`animate_text`](#animate_text), [`add_text_animator`](#add_text_animator), [`set_echo`](#set_echo), [`set_motion_blur`](#set_motion_blur), [`set_text_style`](#set_text_style), [`set_audio_mix`](#set_audio_mix), [`set_voice_enhance`](#set_voice_enhance), [`set_beat_markers`](#set_beat_markers), [`set_clip_speed`](#set_clip_speed), [`set_speed_curve`](#set_speed_curve), [`add_adjustment_layer`](#add_adjustment_layer), [`add_camera_2d`](#add_camera_2d), [`add_text_clip`](#add_text_clip), [`remove_ranges`](#remove_ranges), [`create_short`](#create_short), [`add_marker`](#add_marker), [`add_comment`](#add_comment), [`set_comment_drawings`](#set_comment_drawings), [`edit_comment`](#edit_comment), [`reply_to_comment`](#reply_to_comment), [`set_comment_status`](#set_comment_status), [`reattach_comment`](#reattach_comment), [`remove_comment`](#remove_comment), [`remove_marker`](#remove_marker), [`set_source_color_interpretation`](#set_source_color_interpretation), [`set_canvas_ratio`](#set_canvas_ratio), [`set_clip_framing`](#set_clip_framing), [`set_subtitle_style`](#set_subtitle_style), [`set_clip_transition`](#set_clip_transition), [`set_track_state`](#set_track_state), [`precompose`](#precompose), [`decompose`](#decompose), [`extrude_shape`](#extrude_shape), [`reverse_composition`](#reverse_composition), [`share_3d`](#share_3d), [`add_composition`](#add_composition), [`edit_composition`](#edit_composition), [`add_media`](#add_media), [`add_chart`](#add_chart), [`frame_clips`](#frame_clips), [`connect_clips`](#connect_clips), [`repeat_clip`](#repeat_clip), [`highlight_text`](#highlight_text), [`set_path_point`](#set_path_point), [`insert_path_point`](#insert_path_point), [`delete_path_point`](#delete_path_point), [`set_path_point_key`](#set_path_point_key), [`remove_path_point_key`](#remove_path_point_key), [`add_stroke`](#add_stroke), [`set_stroke`](#set_stroke), [`set_stroke_key`](#set_stroke_key), [`remove_stroke_key`](#remove_stroke_key), [`add_shape`](#add_shape), [`add_texture`](#add_texture), [`add_3d_prop`](#add_3d_prop), [`set_lut`](#set_lut), [`apply_preset`](#apply_preset), [`add_sound`](#add_sound), [`add_transition_sounds`](#add_transition_sounds), [`reveal_clip`](#reveal_clip), [`add_brush`](#add_brush), [`add_cutout`](#add_cutout), [`place_clip`](#place_clip), [`add_precomp`](#add_precomp), [`refresh_precomp`](#refresh_precomp), [`add_model`](#add_model), [`set_model_animation`](#set_model_animation), [`replace_model_asset`](#replace_model_asset), [`add_particles`](#add_particles), [`add_text_3d`](#add_text_3d), [`add_path`](#add_path), [`add_vector_shape`](#add_vector_shape), [`add_vector_path`](#add_vector_path), [`add_counter`](#add_counter), [`add_figure`](#add_figure), [`add_track`](#add_track), [`add_captions`](#add_captions), [`animate_expression`](#animate_expression), [`parent_clip`](#parent_clip), [`follow_path`](#follow_path), [`unlink_clip`](#unlink_clip), [`aim_camera`](#aim_camera), [`orbit_camera`](#orbit_camera), [`rebuild_clip`](#rebuild_clip), [`set_clip_engine`](#set_clip_engine), [`track_point`](#track_point), [`track_plane`](#track_plane), [`set_corner_pin`](#set_corner_pin), [`clear_corner_pin`](#clear_corner_pin), [`add_character_action`](#add_character_action), [`set_character_action`](#set_character_action), [`look_at`](#look_at), [`walk_to`](#walk_to), [`set_expression`](#set_expression), [`set_face_mapping`](#set_face_mapping), [`lip_sync`](#lip_sync), [`set_viseme_key`](#set_viseme_key), [`set_canvas_background`](#set_canvas_background), [`focus_on`](#focus_on), [`pull_focus`](#pull_focus), [`frame_subject`](#frame_subject), [`set_scene_size`](#set_scene_size), [`add_material`](#add_material), [`set_material`](#set_material), [`assign_material`](#assign_material), [`duplicate_material`](#duplicate_material), [`remove_material`](#remove_material), [`apply_material_preset`](#apply_material_preset), [`set_light`](#set_light), [`apply_light_rig`](#apply_light_rig), [`set_view_transform`](#set_view_transform), [`set_environment`](#set_environment), [`set_particles_lit`](#set_particles_lit), [`add_behavior`](#add_behavior), [`set_behavior`](#set_behavior), [`move_behavior`](#move_behavior), [`remove_behavior`](#remove_behavior), [`bake_behaviors`](#bake_behaviors), [`save_recipe`](#save_recipe), [`apply_recipe`](#apply_recipe), [`rename_recipe`](#rename_recipe), [`remove_recipe`](#remove_recipe), [`ungroup_recipe`](#ungroup_recipe), [`edit_behavior_logic`](#edit_behavior_logic), [`track_camera`](#track_camera), [`set_model_node`](#set_model_node), [`sync_multicam`](#sync_multicam), [`set_marker_color`](#set_marker_color), [`set_model_morph`](#set_model_morph), [`set_render_quality`](#set_render_quality), [`add_block`](#add_block), [`set_block`](#set_block), [`add_modifier`](#add_modifier), [`set_modifier`](#set_modifier), [`move_modifier`](#move_modifier), [`remove_modifier`](#remove_modifier), [`apply_modifier`](#apply_modifier), [`make_editable`](#make_editable), [`duplicate_mesh`](#duplicate_mesh), [`join_meshes`](#join_meshes), [`separate_mesh`](#separate_mesh), [`edit_mesh`](#edit_mesh), [`boolean_meshes`](#boolean_meshes), [`sculpt_stroke`](#sculpt_stroke), [`project_uvs`](#project_uvs), [`set_weights`](#set_weights), [`paint_weights`](#paint_weights), [`remove_empty_tracks`](#remove_empty_tracks), [`set_lines`](#set_lines), [`apply_look`](#apply_look)
+**Edit:** [`set_effect`](#set_effect), [`set_color_curve`](#set_color_curve), [`move_effect`](#move_effect), [`remove_effect`](#remove_effect), [`set_mask`](#set_mask), [`add_mask`](#add_mask), [`remove_mask`](#remove_mask), [`set_color`](#set_color), [`auto_color`](#auto_color), [`set_layer_3d`](#set_layer_3d), [`set_surface`](#set_surface), [`group_3d`](#group_3d), [`add_camera`](#add_camera), [`add_light`](#add_light), [`set_camera`](#set_camera), [`set_track_matte`](#set_track_matte), [`set_blend_mode`](#set_blend_mode), [`set_keyframe`](#set_keyframe), [`remove_keyframe`](#remove_keyframe), [`set_keyframe_curve`](#set_keyframe_curve), [`apply_animation_preset`](#apply_animation_preset), [`apply_motion_preset`](#apply_motion_preset), [`clear_motion_effects`](#clear_motion_effects), [`split_clips`](#split_clips), [`trim_clip`](#trim_clip), [`ripple_trim_clip`](#ripple_trim_clip), [`move_clips`](#move_clips), [`nudge_clips`](#nudge_clips), [`delete_clips`](#delete_clips), [`ripple_delete_clips`](#ripple_delete_clips), [`duplicate_clips`](#duplicate_clips), [`loop_clip`](#loop_clip), [`slip_clip`](#slip_clip), [`slide_clip`](#slide_clip), [`roll_edit`](#roll_edit), [`swap_clips`](#swap_clips), [`align_clips`](#align_clips), [`group_clips`](#group_clips), [`ungroup_clips`](#ungroup_clips), [`link_clips`](#link_clips), [`unlink_clips`](#unlink_clips), [`set_clip_properties`](#set_clip_properties), [`animate_text`](#animate_text), [`add_text_animator`](#add_text_animator), [`set_echo`](#set_echo), [`set_motion_blur`](#set_motion_blur), [`set_text_style`](#set_text_style), [`set_audio_mix`](#set_audio_mix), [`set_voice_enhance`](#set_voice_enhance), [`set_beat_markers`](#set_beat_markers), [`set_clip_speed`](#set_clip_speed), [`set_speed_curve`](#set_speed_curve), [`add_adjustment_layer`](#add_adjustment_layer), [`add_camera_2d`](#add_camera_2d), [`add_text_clip`](#add_text_clip), [`remove_ranges`](#remove_ranges), [`create_short`](#create_short), [`add_marker`](#add_marker), [`add_comment`](#add_comment), [`set_comment_drawings`](#set_comment_drawings), [`edit_comment`](#edit_comment), [`reply_to_comment`](#reply_to_comment), [`set_comment_status`](#set_comment_status), [`reattach_comment`](#reattach_comment), [`remove_comment`](#remove_comment), [`remove_marker`](#remove_marker), [`set_source_color_interpretation`](#set_source_color_interpretation), [`set_canvas_ratio`](#set_canvas_ratio), [`set_clip_framing`](#set_clip_framing), [`set_subtitle_style`](#set_subtitle_style), [`set_clip_transition`](#set_clip_transition), [`set_track_state`](#set_track_state), [`precompose`](#precompose), [`decompose`](#decompose), [`extrude_shape`](#extrude_shape), [`reverse_composition`](#reverse_composition), [`share_3d`](#share_3d), [`add_composition`](#add_composition), [`edit_composition`](#edit_composition), [`add_media`](#add_media), [`add_chart`](#add_chart), [`frame_clips`](#frame_clips), [`connect_clips`](#connect_clips), [`repeat_clip`](#repeat_clip), [`highlight_text`](#highlight_text), [`set_path_point`](#set_path_point), [`insert_path_point`](#insert_path_point), [`delete_path_point`](#delete_path_point), [`set_path_point_key`](#set_path_point_key), [`remove_path_point_key`](#remove_path_point_key), [`add_stroke`](#add_stroke), [`set_stroke`](#set_stroke), [`set_stroke_key`](#set_stroke_key), [`remove_stroke_key`](#remove_stroke_key), [`add_shape`](#add_shape), [`add_texture`](#add_texture), [`add_3d_prop`](#add_3d_prop), [`set_lut`](#set_lut), [`apply_preset`](#apply_preset), [`add_sound`](#add_sound), [`add_transition_sounds`](#add_transition_sounds), [`reveal_clip`](#reveal_clip), [`add_brush`](#add_brush), [`add_cutout`](#add_cutout), [`place_clip`](#place_clip), [`add_precomp`](#add_precomp), [`refresh_precomp`](#refresh_precomp), [`add_model`](#add_model), [`set_model_animation`](#set_model_animation), [`replace_model_asset`](#replace_model_asset), [`add_particles`](#add_particles), [`add_text_3d`](#add_text_3d), [`add_path`](#add_path), [`add_vector_shape`](#add_vector_shape), [`add_vector_path`](#add_vector_path), [`add_counter`](#add_counter), [`add_figure`](#add_figure), [`add_track`](#add_track), [`add_captions`](#add_captions), [`animate_expression`](#animate_expression), [`parent_clip`](#parent_clip), [`follow_path`](#follow_path), [`unlink_clip`](#unlink_clip), [`aim_camera`](#aim_camera), [`orbit_camera`](#orbit_camera), [`rebuild_clip`](#rebuild_clip), [`set_clip_engine`](#set_clip_engine), [`track_point`](#track_point), [`track_plane`](#track_plane), [`set_corner_pin`](#set_corner_pin), [`clear_corner_pin`](#clear_corner_pin), [`add_character_action`](#add_character_action), [`set_character_action`](#set_character_action), [`look_at`](#look_at), [`walk_to`](#walk_to), [`set_expression`](#set_expression), [`set_face_mapping`](#set_face_mapping), [`lip_sync`](#lip_sync), [`set_viseme_key`](#set_viseme_key), [`set_canvas_background`](#set_canvas_background), [`focus_on`](#focus_on), [`pull_focus`](#pull_focus), [`frame_subject`](#frame_subject), [`set_scene_size`](#set_scene_size), [`add_material`](#add_material), [`set_material`](#set_material), [`assign_material`](#assign_material), [`duplicate_material`](#duplicate_material), [`remove_material`](#remove_material), [`apply_material_preset`](#apply_material_preset), [`set_light`](#set_light), [`apply_light_rig`](#apply_light_rig), [`set_view_transform`](#set_view_transform), [`set_environment`](#set_environment), [`set_particles_lit`](#set_particles_lit), [`add_behavior`](#add_behavior), [`set_behavior`](#set_behavior), [`move_behavior`](#move_behavior), [`remove_behavior`](#remove_behavior), [`bake_behaviors`](#bake_behaviors), [`save_recipe`](#save_recipe), [`apply_recipe`](#apply_recipe), [`rename_recipe`](#rename_recipe), [`remove_recipe`](#remove_recipe), [`ungroup_recipe`](#ungroup_recipe), [`edit_behavior_logic`](#edit_behavior_logic), [`track_camera`](#track_camera), [`set_model_node`](#set_model_node), [`sync_multicam`](#sync_multicam), [`set_marker_color`](#set_marker_color), [`set_model_morph`](#set_model_morph), [`set_render_quality`](#set_render_quality), [`add_block`](#add_block), [`set_block`](#set_block), [`add_modifier`](#add_modifier), [`set_modifier`](#set_modifier), [`move_modifier`](#move_modifier), [`remove_modifier`](#remove_modifier), [`apply_modifier`](#apply_modifier), [`make_editable`](#make_editable), [`duplicate_mesh`](#duplicate_mesh), [`join_meshes`](#join_meshes), [`separate_mesh`](#separate_mesh), [`edit_mesh`](#edit_mesh), [`boolean_meshes`](#boolean_meshes), [`sculpt_stroke`](#sculpt_stroke), [`project_uvs`](#project_uvs), [`set_weights`](#set_weights), [`paint_weights`](#paint_weights), [`remove_empty_tracks`](#remove_empty_tracks), [`set_lines`](#set_lines), [`apply_look`](#apply_look), [`add_grade_layer`](#add_grade_layer), [`set_grade`](#set_grade), [`remove_grade_layer`](#remove_grade_layer), [`move_grade_layer`](#move_grade_layer), [`set_grade_windows`](#set_grade_windows), [`copy_grade`](#copy_grade), [`save_grade_still`](#save_grade_still), [`apply_grade_still`](#apply_grade_still), [`add_audio_effect`](#add_audio_effect), [`set_audio_effect`](#set_audio_effect), [`remove_audio_effect`](#remove_audio_effect), [`move_audio_effect`](#move_audio_effect), [`set_audio_bus`](#set_audio_bus), [`remove_audio_bus`](#remove_audio_bus), [`set_audio_route`](#set_audio_route), [`set_audio_master`](#set_audio_master), [`set_audio_quick_mix`](#set_audio_quick_mix), [`match_loudness`](#match_loudness), [`capture_noise_print`](#capture_noise_print), [`auto_balance`](#auto_balance), [`auto_contrast`](#auto_contrast), [`match_color`](#match_color), [`pick_grade_colors`](#pick_grade_colors), [`save_grade_version`](#save_grade_version), [`switch_grade_version`](#switch_grade_version), [`rename_grade_version`](#rename_grade_version), [`remove_grade_version`](#remove_grade_version), [`share_grade`](#share_grade), [`use_shared_grade`](#use_shared_grade), [`unshare_grade`](#unshare_grade), [`rename_shared_grade`](#rename_shared_grade), [`remove_shared_grade`](#remove_shared_grade), [`crop_canvas`](#crop_canvas), [`resize_canvas`](#resize_canvas), [`add_paint_layer`](#add_paint_layer), [`paint_stroke`](#paint_stroke), [`paint_matte`](#paint_matte), [`set_matte_flood`](#set_matte_flood), [`remove_stroke`](#remove_stroke), [`add_retouch_layer`](#add_retouch_layer), [`set_retouch_layer`](#set_retouch_layer), [`remove_retouch_layer`](#remove_retouch_layer), [`move_retouch_layer`](#move_retouch_layer), [`retouch_mark`](#retouch_mark), [`liquify_stroke`](#liquify_stroke), [`set_liquify`](#set_liquify)
 
 ## Read tools
 
@@ -28,11 +28,11 @@ No arguments.
 
 ### get_keyframes
 
-The animation on one clip, by property, in timeline order.
+The animation on one clip, by property, in timeline order. Without clip_id, the project's own: its tracks, buses, master, shared grades, canvas and scene.
 
 | Argument | Required | Type | Notes |
 |---|---|---|---|
-| `clip_id` | yes | string |  |
+| `clip_id` |  | string | The clip, left out for the project's own keys. |
 
 ### get_timeline
 
@@ -224,6 +224,79 @@ The operators edit_mesh runs, each with what it works on (vertices, edges, faces
 
 No arguments.
 
+### list_color_tools
+
+Every colour tool a grade layer has (exposure, wheels, curves, hue bands and on), in the order the Color workspace shows them: each one's settings with their ids, labels, ranges, defaults and whether they can be keyed, its data keys (curves, colour lists) with their shapes and sizes, and its presets. set_grade takes these ids in grade and data, apply_preset and reset_op.
+
+No arguments.
+
+### export_lut
+
+Writes a clip's grade as a 3D LUT, a .cube file other apps and cameras read. Every grade layer that is on goes in, in order, or only those named in layers. A LUT holds colour changes only, so a layer limited to a matte or windows, mixed below 100, blended, grading the original picture, or using clarity, the qualifier or keep accents is refused with a sentence saying which. size is the cube's points a side: 17 is small, 33 the usual, 65 the finest. A relative path is in the project's folder. Returns the file's path, size, title and the layers written.
+
+| Argument | Required | Type | Notes |
+|---|---|---|---|
+| `clip_id` | yes | string |  |
+| `path` | yes | string | The .cube file to write; it is replaced if it is there. |
+| `size` |  | one of `17`, `33`, `65` | Points a side. Defaults to 33. |
+| `layers` |  | list of string | The layers to write, by id. Left out: every layer that is on. |
+| `title` |  | string (up to 120 characters) | The TITLE line of the file. Left out: Vrimmer grade of clip and the clip's id. |
+
+### list_audio_effects
+
+The sound effects add_audio_effect takes, by family: each one's id, label and what it is for, its parameters (unit, range, default, whether it is a number, on and off or a choice, whether the panel shows it first and whether it can be keyed), its presets with their values, its meters, and what it needs (whether it plays live, takes a side-chain, needs saved data such as a noise print, or only works on stereo). family or type narrows the list.
+
+| Argument | Required | Type | Notes |
+|---|---|---|---|
+| `family` |  | string |  |
+| `type` |  | string |  |
+
+### get_audio_mix
+
+How the project's sound is routed and processed: the master (its level and rack), every bus (level, pan, mute, solo, output, rack, and the tracks and buses that feed it), every track (whether it has sound, its output, its sends with level and pre-fader, its rack), every clip with a rack, and render_refusal, the reason a render would refuse now (empty when it would not). Each rack lists its effects in play order with their ids, whether each is on, and every parameter's value.
+
+No arguments.
+
+### list_grade_versions
+
+A clip's grade versions: each one's id, name, whether it is the one in use, and how many layers it has. Empty for a clip that keeps none, whose one grade has no version. save_grade_version makes them and switch_grade_version goes to another.
+
+| Argument | Required | Type | Notes |
+|---|---|---|---|
+| `clip_id` | yes | string |  |
+
+### export_still
+
+Writes one frame of the project as a picture file: PNG or TIFF at 8 or 16 bits a channel, JPEG or HEIC at 8. The export engine draws it, so it is the frame the export has; at 16 bits it is drawn at 16, not widened. A photo project's picture hands its capture date, camera, lens and exposure to the file; where it was taken only with metadata all. Draws the project's saved file. Returns the file and the frame written.
+
+| Argument | Required | Type | Notes |
+|---|---|---|---|
+| `at` |  | one of `{"ms": …}`, `{"frames": …}` | The moment to draw. Defaults to the start. Give exactly one of ms or frames. |
+| `output` | yes | string | The picture to write; it is replaced if it is there. A relative path is in the project's folder. With no extension it takes its format's. |
+| `format` |  | one of `png`, `jpeg`, `heic`, `tiff` | Left out: what output's name says. |
+| `bits` |  | one of `8`, `16` | Bits a channel. 16 for png and tiff only. Defaults to 8. |
+| `quality` |  | number (≥ 0, ≤ 1) | For jpeg and heic. Defaults to 0.95. |
+| `metadata` |  | one of `all`, `no_location`, `none` | What a photo project's picture hands on. Defaults to no_location. |
+| `width` |  | integer (≥ 16, ≤ 16384) | The picture's width. Defaults to the canvas's. |
+| `height` |  | integer (≥ 16, ≤ 16384) | The picture's height. Defaults to the canvas's. |
+
+### list_shared_grades
+
+The project's shared grades: each one's id, name, layers (id, name, whether it is on, and its settings) and the clips using it. set_grade, set_grade_windows and the layer tools change one with shared in place of clip_ids; a layer's id there is the one listed here.
+
+No arguments.
+
+### get_strokes
+
+A clip's brush strokes: what is painted on a paint layer, a grade layer's painted matte and wand seeds, its retouch layers' marks and its liquify's strokes. Without in, each list with its layer, name and how many strokes it has. With in, the strokes too: id, kind, the brush, and box [x, y, width, height], where it touches the picture. Positions are fractions of the clip's own picture, whose size in pixels is picture.
+
+| Argument | Required | Type | Notes |
+|---|---|---|---|
+| `clip_id` | yes | string |  |
+| `in` |  | one of `paint`, `matte`, `retouch`, `liquify` | Only these, with their strokes. |
+| `layer` |  | string | Only this grade or retouch layer's. |
+| `points` |  | boolean | With in: each stroke's path too, [[x, y], ...], with pressure third where it is not 1. Long for a drawing. |
+
 ## Edit tools
 
 ### set_effect
@@ -245,13 +318,14 @@ Turns on or adjusts an effect on video, image, text, path (shape), composition o
 
 ### set_color_curve
 
-Sets a tone curve of the colour grade on video, image, text or path clips. channel is rgb (all three), red, green or blue; the channel curves apply first, then rgb. points are [x, y] pairs from 0 to 1, at least two, with x rising, joined by a smooth curve that never overshoots. [[0, 0], [1, 1]] is the straight line, and takes the curve off. The other colour grade settings (exposure, HSL, wheels and so on) are set with set_effect and effect color_grade.
+Sets a tone curve of the colour grade on video, image, text or path clips. channel is rgb (all three), red, green or blue; the channel curves apply first, then rgb. points are [x, y] pairs from 0 to 1, at least two, with x rising, joined by a smooth curve that never overshoots. [[0, 0], [1, 1]] is the straight line, and takes the curve off. The other colour grade settings (exposure, HSL, wheels and so on) are set with set_effect and effect color_grade. channel can also be any curve or hue curve list_color_tools lists, such as a hue against saturation curve, and layer picks a grade layer (color_grade, color_grade#2 and on); a hue curve's points run from 0 to 1 round the colour wheel, with y 0.5 changing nothing.
 
 | Argument | Required | Type | Notes |
 |---|---|---|---|
 | `clip_ids` | yes | list of string |  |
-| `channel` | yes | one of `rgb`, `red`, `green`, `blue` |  |
+| `channel` | yes | string | rgb, red, green, blue, or a curve key from list_color_tools. |
 | `points` | yes | list of list of number (≥ 0, ≤ 1) |  |
+| `layer` |  | string | A grade layer's id, from get_clip's effects. Left out: the first layer. |
 
 ### move_effect
 
@@ -276,12 +350,12 @@ Turns an effect off on a clip, every copy of it, or only the copy named by insta
 
 ### set_mask
 
-Cuts video, image, text, path (shape), composition or adjustment clips to a shape. Rectangle and ellipse take a centre and size as fractions of the frame (of its own box for text and shapes, so the mask moves and turns with them, in 3D too), a soft edge and an invert. On a composition that shares 3D the mask cuts each layer inside where it lands, keeping its depth. A rectangle takes radius to round its corners, as a fraction of its shorter side: 0.04 to 0.08 for a card or a picture-in-picture, 0.5 for a pill. bezier cuts along points, a path of at least three, closed unless closed is false. A shadow effect on a masked clip falls around the cut shape. set_keyframe animates x, y, width, height and feather of the clip's own mask. index changes a further mask that add_mask added instead (1 is the first), with its mode and opacity. points are fractions of the frame from its top left, each {"x", "y"} with optional "in" and "out" handles as [x, y] positions, the handle towards the point before and after; without them the path runs straight.
+Cuts video, image, text, path (shape), composition or adjustment clips to a shape. Rectangle and ellipse take a centre and size as fractions of the frame (of its own box for text and shapes, so the mask moves and turns with them, in 3D too), a soft edge and an invert. On a composition that shares 3D the mask cuts each layer inside where it lands, keeping its depth. A rectangle takes radius to round its corners, as a fraction of its shorter side: 0.04 to 0.08 for a card or a picture-in-picture, 0.5 for a pill. bezier cuts along points, a path of at least three, closed unless closed is false. A shadow effect on a masked clip falls around the cut shape. set_keyframe animates x, y, width, height and feather of the clip's own mask. index changes a further mask that add_mask added instead (1 is the first), with its mode and opacity. points are fractions of the frame from its top left, each {"x", "y"} with optional "in" and "out" handles as [x, y] positions, the handle towards the point before and after; without them the path runs straight. gradient is a straight fade across a line through x, y: the side above the line shows, rotation turns it, and feather and feather_outer set how far it fades on either side. feather_outer softens any shape outside its edge, as feather does inside it.
 
 | Argument | Required | Type | Notes |
 |---|---|---|---|
 | `clip_ids` | yes | list of string |  |
-| `shape` | yes | one of `none`, `circle`, `rounded`, `rectangle`, `ellipse`, `bezier` |  |
+| `shape` | yes | one of `none`, `circle`, `rounded`, `rectangle`, `ellipse`, `bezier`, `gradient` |  |
 | `index` |  | integer (≥ 0, ≤ 64) |  |
 | `x` |  | number (≥ 0, ≤ 1) |  |
 | `y` |  | number (≥ 0, ≤ 1) |  |
@@ -295,15 +369,16 @@ Cuts video, image, text, path (shape), composition or adjustment clips to a shap
 | `closed` |  | boolean |  |
 | `mode` |  | one of `add`, `subtract`, `intersect`, `difference` |  |
 | `opacity` |  | number (≥ 0, ≤ 1) |  |
+| `feather_outer` |  | number (≥ 0, ≤ 1) | How far the edge fades outward, on feather's scale. |
 
 ### add_mask
 
-Adds a further mask to video, image, text, path, composition or adjustment clips, after their own mask and any added before, as After Effects stacks masks. mode says how it joins those before it: add shows what either shows (the default), subtract cuts it out, intersect keeps only where both show and difference shows where just one does. With no mask before it, add and difference start from nothing and subtract and intersect from the whole frame, so a lone subtract mask cuts a hole. opacity (0 to 1) is how strongly it counts. keys moves it over the clip: each gives at_ms from the clip's start and the x, y, width, height, rotation or points it has then, eased straight between. Masks are numbered from 1 in the order added; set_mask with index changes one and remove_mask takes one off. points are fractions of the frame from its top left, each {"x", "y"} with optional "in" and "out" handles as [x, y] positions, the handle towards the point before and after; without them the path runs straight.
+Adds a further mask to video, image, text, path, composition or adjustment clips, after their own mask and any added before, as After Effects stacks masks. mode says how it joins those before it: add shows what either shows (the default), subtract cuts it out, intersect keeps only where both show and difference shows where just one does. With no mask before it, add and difference start from nothing and subtract and intersect from the whole frame, so a lone subtract mask cuts a hole. opacity (0 to 1) is how strongly it counts. keys moves it over the clip: each gives at_ms from the clip's start and the x, y, width, height, rotation or points it has then, eased straight between. Masks are numbered from 1 in the order added; set_mask with index changes one and remove_mask takes one off. points are fractions of the frame from its top left, each {"x", "y"} with optional "in" and "out" handles as [x, y] positions, the handle towards the point before and after; without them the path runs straight. gradient is a straight fade across a line through x, y: the side above the line shows, rotation turns it, and feather and feather_outer set how far it fades on either side. feather_outer softens any shape outside its edge, as feather does inside it.
 
 | Argument | Required | Type | Notes |
 |---|---|---|---|
 | `clip_ids` | yes | list of string |  |
-| `shape` | yes | one of `rectangle`, `ellipse`, `bezier` |  |
+| `shape` | yes | one of `rectangle`, `ellipse`, `bezier`, `gradient` |  |
 | `x` |  | number (≥ 0, ≤ 1) |  |
 | `y` |  | number (≥ 0, ≤ 1) |  |
 | `width` |  | number (≥ 0, ≤ 2) |  |
@@ -317,6 +392,7 @@ Adds a further mask to video, image, text, path, composition or adjustment clips
 | `mode` |  | one of `add`, `subtract`, `intersect`, `difference` |  |
 | `opacity` |  | number (≥ 0, ≤ 1) |  |
 | `keys` |  | list of object with `at_ms`, `x`, `y`, `width`, `height`, `rotation`, `points` |  |
+| `feather_outer` |  | number (≥ 0, ≤ 1) | How far the edge fades outward, on feather's scale. |
 
 ### remove_mask
 
@@ -425,6 +501,11 @@ Adds a camera, which is the viewpoint for all 3D layers while it is active. Only
 | `squeeze` |  | number (≥ 0.25, ≤ 4) | Anamorphic squeeze: highlights this much taller than wide. |
 | `cat_eye` |  | number (≥ 0, ≤ 1) | How much highlights near the edges are cut into cat's eyes. |
 | `lens_preset` |  | one of `24mm_wide`, `35mm_f1_8`, `50mm_f1_4`, `85mm_portrait`, `135mm_tele`, `macro_100mm`, `anamorphic_2x_50mm`, `phone_main`, `cinema_35mm_s35`, `cinema_anamorphic_40mm`, `imax_50mm_epic`, `documentary_28mm`, `architectural_24mm_shift`, `isometric_ortho` | A named lens from list_lens_presets: its sensor, focal length, f-stop, projection, shift and bokeh shape. Arguments given beside it win. Physical lens. |
+| `haze_height` |  | number (≥ -2, ≤ 2) | Top of the full-density fog in canvas heights above centre. Negative lowers the fog. Used with haze_falloff. |
+| `haze_falloff` |  | number (≥ 0, ≤ 32) | How many times fog density halves per canvas height above haze_height. Zero gives uniform haze. |
+| `haze_tint` |  | string | Scattering colour in #RRGGBB. White keeps the lamp colours. Black gives pure absorption. |
+| `haze_ambient` |  | number (≥ 0, ≤ 1) | Uniform light scattered by the fog in linear units. Works without a lamp. Defaults to zero. |
+| `haze_extinction` |  | number (≥ 0, ≤ 1) | Attenuation from local lights to the fog. Zero preserves the original beams and one applies full optical depth. |
 | `exposure` |  | number (≥ -16, ≤ 16) | Stops: each one doubles (or, below 0, halves) the light of lit 3D. Keyed with at. |
 | `projection` |  | one of `perspective`, `orthographic` | perspective (the default) or orthographic (parallel rays with zero foreshortening). |
 | `sensor_fit` |  | one of `auto`, `horizontal`, `vertical` | How sensor dimensions map to the frame aspect ratio: auto (longer side, default), horizontal (constant horizontal FOV), or vertical (constant vertical FOV). Physical lens. |
@@ -500,6 +581,11 @@ Changes where a camera clip is and how it points. See add_camera for what the va
 | `lens_preset` |  | one of `24mm_wide`, `35mm_f1_8`, `50mm_f1_4`, `85mm_portrait`, `135mm_tele`, `macro_100mm`, `anamorphic_2x_50mm`, `phone_main`, `cinema_35mm_s35`, `cinema_anamorphic_40mm`, `imax_50mm_epic`, `documentary_28mm`, `architectural_24mm_shift`, `isometric_ortho` | A named lens from list_lens_presets: its sensor, focal length, f-stop, projection, shift and bokeh shape. Arguments given beside it win. Physical lens. |
 | `at` |  | one of `{"ms": …}`, `{"frames": …}` | Sets keys at this moment instead of the settings. Give exactly one of ms or frames. |
 | `curve` |  | string | linear, easeIn, easeOut, easeInOut, bounce, back, spring, hold, or cubic(x1,y1,x2,y2). Defaults to linear. |
+| `haze_height` |  | number (≥ -2, ≤ 2) | Top of the full-density fog in canvas heights above centre. Negative lowers the fog. Used with haze_falloff. |
+| `haze_falloff` |  | number (≥ 0, ≤ 32) | How many times fog density halves per canvas height above haze_height. Zero gives uniform haze. |
+| `haze_tint` |  | string | Scattering colour in #RRGGBB. White keeps the lamp colours. Black gives pure absorption. |
+| `haze_ambient` |  | number (≥ 0, ≤ 1) | Uniform light scattered by the fog in linear units. Works without a lamp. Defaults to zero. |
+| `haze_extinction` |  | number (≥ 0, ≤ 1) | Attenuation from local lights to the fog. Zero preserves the original beams and one applies full optical depth. |
 | `exposure` |  | number (≥ -16, ≤ 16) | Stops: each one doubles (or, below 0, halves) the light of lit 3D. Keyed with at. |
 | `projection` |  | one of `perspective`, `orthographic` | perspective (the default) or orthographic (parallel rays with zero foreshortening). |
 | `sensor_fit` |  | one of `auto`, `horizontal`, `vertical` | How sensor dimensions map to the frame aspect ratio: auto (longer side, default), horizontal (constant horizontal FOV), or vertical (constant vertical FOV). Physical lens. |
@@ -529,33 +615,33 @@ Sets how video, image, text, path (shape), composition or adjustment clips combi
 
 ### set_keyframe
 
-Sets one property at a time on a clip, animating it towards its other keys. Other properties are not affected. Rotation is in degrees. Position is an offset from where the clip rests, as a fraction of the canvas, so 0 means no move. cropScale zooms inside the clip's own rectangle, from 1 (none) to 3. cropOffsetX and cropOffsetY pan that zoom, from -1 to 1, as fractions of the room it leaves, so 1 or -1 shows an edge; positive moves the picture right and down, as set_clip_framing's offsets do, and they do nothing at cropScale 1. A value outside a property's range is refused. brightness runs from -1 to 1 and contrast and saturation from 0 to 2; brightness 0 and contrast or saturation 1 leave the picture unchanged.
+Sets one property at a time on a clip, animating it towards its other keys. Other properties are not affected. Rotation is in degrees. Position is an offset from where the clip rests, as a fraction of the canvas, so 0 means no move. cropScale zooms inside the clip's own rectangle, from 1 (none) to 3. cropOffsetX and cropOffsetY pan that zoom, from -1 to 1, as fractions of the room it leaves, so 1 or -1 shows an edge; positive moves the picture right and down, as set_clip_framing's offsets do, and they do nothing at cropScale 1. A value outside a property's range is refused. brightness runs from -1 to 1 and contrast and saturation from 0 to 2; brightness 0 and contrast or saturation 1 leave the picture unchanged. Leave clip_id out to key something of the project itself, at a time on the timeline: track/ID/gain, bus/ID/gain, master/gain, shared/ID/..., project/background.r, scene/environment/strength. data/text/text and data/text/fontFamily key a title's words and font: value is then a string, and each holds until the next key.
 
 | Argument | Required | Type | Notes |
 |---|---|---|---|
-| `clip_id` | yes | string |  |
+| `clip_id` |  | string | The clip, left out for a property of the project. |
 | `property` | yes | one of `opacity`, `scaleX`, `scaleY`, `positionX`, `positionY`, `rotation`, `skewX`, `skewY`, `cropScale`, `cropOffsetX`, `cropOffsetY`, `brightness`, `contrast`, `saturation`, `volume`, `maskX`, `maskY`, `maskWidth`, `maskHeight`, `maskFeather`, `rotationX`, `rotationY`, `positionZ`, `focusZ`, `aperture`, `haze`, `drawOn`, `shapeWidth`, `shapeHeight`, `roundness`, `trimStart`, `morph`, `scaleZ`, `bend`, `relief`, `waveAmplitude`, `waveFrequency`, `coreWidth`, `glowRadius`, `glowIntensity`, `flicker`, `fStop`, `focusDistance`, `exposure`, `lightStrength`, `lightTemperature`, `environmentTurn` |  |
 | `at` | yes | one of `{"ms": …}`, `{"frames": …}` | Timeline position, within the clip. Give exactly one of ms or frames. |
-| `value` | yes | number |  |
+| `value` | yes | number or string | A number, or a string for a title's words or font. |
 | `curve` |  | string | linear, easeIn, easeOut, easeInOut, bounce, back (overshoots once), spring (wobbles to a stop), hold, or cubic(x1,y1,x2,y2) with x1 and x2 from 0 to 1. Shapes the change from this key to the next. |
 
 ### remove_keyframe
 
-Removes one property's key at a time on a clip.
+Removes one property's key at a time on a clip. Leave clip_id out for a key of the project.
 
 | Argument | Required | Type | Notes |
 |---|---|---|---|
-| `clip_id` | yes | string |  |
+| `clip_id` |  | string | The clip, left out for a property of the project. |
 | `property` | yes | one of `opacity`, `scaleX`, `scaleY`, `positionX`, `positionY`, `rotation`, `skewX`, `skewY`, `cropScale`, `cropOffsetX`, `cropOffsetY`, `brightness`, `contrast`, `saturation`, `volume`, `maskX`, `maskY`, `maskWidth`, `maskHeight`, `maskFeather`, `rotationX`, `rotationY`, `positionZ`, `focusZ`, `aperture`, `haze`, `drawOn`, `shapeWidth`, `shapeHeight`, `roundness`, `trimStart`, `morph`, `scaleZ`, `bend`, `relief`, `waveAmplitude`, `waveFrequency`, `coreWidth`, `glowRadius`, `glowIntensity`, `flicker`, `fStop`, `focusDistance`, `exposure`, `lightStrength`, `lightTemperature`, `environmentTurn` |  |
 | `at` | yes | one of `{"ms": …}`, `{"frames": …}` | Timeline position of the key. Give exactly one of ms or frames. |
 
 ### set_keyframe_curve
 
-Changes how a property moves from one key to the next.
+Changes how a property moves from one key to the next. Leave clip_id out for a key of the project.
 
 | Argument | Required | Type | Notes |
 |---|---|---|---|
-| `clip_id` | yes | string |  |
+| `clip_id` |  | string | The clip, left out for a property of the project. |
 | `property` | yes | one of `opacity`, `scaleX`, `scaleY`, `positionX`, `positionY`, `rotation`, `skewX`, `skewY`, `cropScale`, `cropOffsetX`, `cropOffsetY`, `brightness`, `contrast`, `saturation`, `volume`, `maskX`, `maskY`, `maskWidth`, `maskHeight`, `maskFeather`, `rotationX`, `rotationY`, `positionZ`, `focusZ`, `aperture`, `haze`, `drawOn`, `shapeWidth`, `shapeHeight`, `roundness`, `trimStart`, `morph`, `scaleZ`, `bend`, `relief`, `waveAmplitude`, `waveFrequency`, `coreWidth`, `glowRadius`, `glowIntensity`, `flicker`, `fStop`, `focusDistance`, `exposure`, `lightStrength`, `lightTemperature`, `environmentTurn` |  |
 | `at` | yes | one of `{"ms": …}`, `{"frames": …}` | Timeline position of the key. Give exactly one of ms or frames. |
 | `curve` | yes | string | linear, easeIn, easeOut, easeInOut, bounce, back (overshoots once), spring (wobbles to a stop), hold, or cubic(x1,y1,x2,y2) with x1 and x2 from 0 to 1. Shapes the change from this key to the next. |
@@ -1540,7 +1626,7 @@ Makes a simple 3D object and adds it as a model among the 3D layers, with their 
 
 ### set_lut
 
-Grades video, image or adjustment clips with a 3D LUT from a .cube file, as a look. lut is a file, or a LUT from an installed pack as plugin:<pack id>/<name>; the file is copied into the project, so it renders without the pack. amount mixes it with the original, 0 to 1. Give lut "none" to take it off. An adjustment layer grades everything beneath it. A built-in camera log conversion to Rec.709 is given by its id, alone or as log:<id>: apple_log, apple_log_2, canon_clog, canon_clog2, canon_clog3, dji_dlog, dji_dlog_m, fuji_flog, fuji_flog2, panasonic_vlog, panasonic_vlog_l, sony_slog2 or sony_slog3.
+Grades video, image or adjustment clips with a 3D LUT from a .cube file, as a look. lut is a file, or a LUT from an installed pack as plugin:<pack id>/<name>; the file is copied into the project, so it renders without the pack. amount mixes it with the original, 0 to 1. Give lut "none" to take it off. An adjustment layer grades everything beneath it. A built-in camera log conversion to Rec.709 is given by its id, alone or as log:<id>: apple_log, apple_log_2, canon_clog, canon_clog2, canon_clog3, dji_dlog, dji_dlog_m, fuji_flog, fuji_flog2, panasonic_vlog, panasonic_vlog_l, sony_slog2 or sony_slog3 (dji_dlog_m is an approximation: DJI publishes no formula). A clip saved before 2026-12-18 keeps its original conversion until set_lut is given the id again.
 
 | Argument | Required | Type | Notes |
 |---|---|---|---|
@@ -2326,11 +2412,11 @@ Adds a material to the project: a preset's, or the defaults, with parameters and
 | `preset` |  | one of `plastic_gloss`, `plastic_matte`, `metal_polished`, `metal_brushed`, `gold`, `copper`, `glass_thin`, `ceramic`, `wood_varnished`, `fabric_cotton`, `fabric_velvet`, `skin_simple`, `rubber`, `paper`, `car_paint`, `emissive`, `toon_two_tone`, `toon_three_tone`, `anime`, `anime_soft`, `clay`, `comic_ink`, `flat_colour` | A material preset's name, from list_material_presets. |
 | `parameters` |  | object | OpenPBR parameters by name (list_material_presets lists them with their ranges): a number, a colour as [r, g, b] in linear light, uv_scale and uv_offset as [u, v], geometry_thin_walled and double_sided as true or false, alpha_mode as opaque, mask or blend. |
 | `maps` |  | object | Pictures by map name (base_color, base_metalness, specular_roughness, normal, emission_color, and the rest list_material_presets lists): {"path": a picture file, "uv": 0 or 1}, or null to remove one. |
-| `response` |  | object with `kind`, `ramp`, `light_level`, `shadow_tint`, `highlight`, `rim`, `flatness` | How the material shows light (Kenr M5): any of its fields, merged into what it has; ramp is replaced whole. list_material_presets lists every field with its default and range. |
+| `response` |  | object with `kind`, `ramp`, `graph`, `light_level`, `shadow_tint`, `highlight`, `rim`, `flatness` | How the material shows light. Fields merge into the existing response. Ramp and graph each replace their previous value in full. Set kind to stylised to use them. list_material_presets includes the graph inputs, operation names and number of operands. |
 
 ### set_material
 
-Changes a material's parameters, maps, response or name, for every clip that uses it. A response is merged field by field ({"response": {"flatness": 0.3}} changes one number); its ramp is replaced whole, and kind physical keeps the stylised fields for later. Name it by material_id, or by clip_id and slot (default 0): a slot that shows its own material (a model file's, or 3D text's colours) gets a new project material copied from it with the change, in the same step. Refused while a clip that uses the material is on a locked track. In the app a slider drag is one gesture: every change until it ends is one undo step.
+Changes a material's parameters, maps, response or name, for every clip that uses it. A response is merged field by field ({"response": {"flatness": 0.3}} changes one number). A ramp or graph replaces its previous value in full. A null graph clears it. Physical keeps the stylised fields. Name it by material_id, or by clip_id and slot (default 0): a slot that shows its own material (a model file's, or 3D text's colours) gets a new project material copied from it with the change, in the same step. Refused while a clip that uses the material is on a locked track. In the app a slider drag is one gesture: every change until it ends is one undo step.
 
 | Argument | Required | Type | Notes |
 |---|---|---|---|
@@ -2341,7 +2427,7 @@ Changes a material's parameters, maps, response or name, for every clip that use
 | `parameters` |  | object | OpenPBR parameters by name (list_material_presets lists them with their ranges): a number, a colour as [r, g, b] in linear light, uv_scale and uv_offset as [u, v], geometry_thin_walled and double_sided as true or false, alpha_mode as opaque, mask or blend. |
 | `maps` |  | object | Pictures by map name (base_color, base_metalness, specular_roughness, normal, emission_color, and the rest list_material_presets lists): {"path": a picture file, "uv": 0 or 1}, or null to remove one. |
 | `unset` |  | list of string | Parameters to put back to their defaults. |
-| `response` |  | object with `kind`, `ramp`, `light_level`, `shadow_tint`, `highlight`, `rim`, `flatness` | How the material shows light (Kenr M5): any of its fields, merged into what it has; ramp is replaced whole. list_material_presets lists every field with its default and range. |
+| `response` |  | object with `kind`, `ramp`, `graph`, `light_level`, `shadow_tint`, `highlight`, `rim`, `flatness` | How the material shows light. Fields merge into the existing response. Ramp and graph each replace their previous value in full. Set kind to stylised to use them. list_material_presets includes the graph inputs, operation names and number of operands. |
 
 ### assign_material
 
@@ -2660,13 +2746,13 @@ Sets the weight of one shape (morph target, Blender's shape key) of a 3D model c
 
 ### set_render_quality
 
-The quality 3D is exported at, and shown at when paused. What is not given stays. An export never falls to a lower quality by itself: one that cannot be drawn stops and says why. A quality this Vrimmer cannot draw here (high and path_traced need ray passes it does not have yet) is refused when set, with why.
+Set the 3D quality for paused frames and exports. Omitted values stay unchanged. High and Path traced require a Mac with Metal ray tracing support. Unsupported quality requests report the reason. If an exact frame fails, the export stops and reports why.
 
 | Argument | Required | Type | Notes |
 |---|---|---|---|
 | `quality` |  | one of `standard`, `high`, `path_traced` | standard (the default) is fast and works on every device. high and path_traced trace rays, and are slower. |
 | `samples` |  | integer (≥ 0, ≤ 4096) | Samples a frame, for high and path_traced. 0 is the quality's own: 32 and 256. |
-| `bounces` |  | integer (≥ 0, ≤ 32) | How many times light bounces, for high and path_traced. 0 is the quality's own: 1 and 6. |
+| `bounces` |  | integer (≥ 0, ≤ 32) | How many times light bounces, for high and path_traced. 0 is the quality's own: 2 and 6. |
 | `denoise` |  | boolean | Clean the noise out of high and path_traced frames. |
 
 ### add_block
@@ -2914,3 +3000,541 @@ Gives 3D models, 3D text or vector shapes a stylised look (Kenr M5), as one undo
 | `clip_ids` | yes | list of string |  |
 | `preset` |  | string | A look from list_material_presets (those with a style): toon_two_tone, toon_three_tone, anime, anime_soft, clay, comic_ink, flat_colour. On the command line also an installed pack's, plugin:<pack id>/<name>. |
 | `look` |  | object | Instead of preset: a look of your own or a pack's, {"name", "title", "style", "response", "lines"}, as list_material_presets shows one. |
+
+### add_grade_layer
+
+Adds a grade layer to video, image, text, path (shape), composition or adjustment clips: a further colour correction applied after the ones before it, as a colourist adds a node. A new layer changes nothing until set_grade sets its tools; list_color_tools lists them. after puts it after that layer, else it goes after the clip's last layer. limit true makes it show only inside its matte (set_grade_windows, or the qualifier). copy_of starts it as a copy of another layer. Returns each clip's new layer id. One undo step.
+
+| Argument | Required | Type | Notes |
+|---|---|---|---|
+| `clip_ids` |  | list of string |  |
+| `shared` |  | string | A shared grade's id, from list_shared_grades, in place of clip_ids: changes the shared grade, and every clip using it. |
+| `name` |  | string (up to 60 characters) | Shown in the layer list. Left out: Grade 2, Grade 3 and on. |
+| `after` |  | string | A layer's id, from get_clip's effects: color_grade for the first, then color_grade#2 and on. |
+| `limit` |  | boolean | True: the layer shows only inside its matte. |
+| `copy_of` |  | string | A layer to copy, by its id. |
+
+### set_grade
+
+Changes one grade layer of video, image, text, path (shape), composition or adjustment clips: its colour tools' settings, their curves and other data, the layer's own settings, its windows, a tool's preset, or a tool back to rest. list_color_tools lists every tool with its settings' ids, ranges and defaults, its data keys and its presets; a tool changes nothing at its defaults. layer picks the layer by id (color_grade, color_grade#2 and on, from get_clip's effects); left out, the first layer, made when the clip has none. add_grade_layer adds another. A layer stays when its settings are back at rest; remove_grade_layer takes it off. One undo step.
+
+| Argument | Required | Type | Notes |
+|---|---|---|---|
+| `clip_ids` |  | list of string |  |
+| `shared` |  | string | A shared grade's id, from list_shared_grades, in place of clip_ids: changes the shared grade, and every clip using it. |
+| `layer` |  | string | A layer's id, from get_clip's effects: color_grade for the first, then color_grade#2 and on. |
+| `grade` |  | object | Setting ids and numbers, from list_color_tools, such as {"exposure": 20}. null puts one back to its default. |
+| `data` |  | object | Data keys and lists, from list_color_tools: a curve or hue curve as [[x, y], ...] from 0 to 1, colours as [[r, g, b], ...], a LUT file as its .cube path (relative to the project's folder, or absolute). null takes one off. matte_paint: [] limits the layer to what paint_matte will paint. |
+| `layer_settings` |  | object with `name`, `mix`, `blend`, `source`, `limit`, `enabled`, `matte_invert`, `matte_blur`, `matte_shrink`, `matte_clean_black`, `matte_clean_white`, `matte_subject` | The layer's own settings. A setting given as null goes back to its default. |
+| `windows` |  | list of object with `shape`, `x`, `y`, `width`, `height`, `feather`, `feather_outer`, `radius`, `rotation`, `invert`, `mode`, `opacity`, `points`, `closed` | The layer's windows; an empty list takes them off. set_grade_windows describes them. |
+| `apply_preset` |  | object with `op`, `preset` | A tool's preset from list_color_tools: that tool's settings and data go back to rest, then take the preset's (a curve preset sets the curves). |
+| `reset_op` |  | string | A tool whose settings and data go back to rest, by its id. |
+
+### remove_grade_layer
+
+Takes one grade layer off video, image, text, path (shape), composition or adjustment clips, by its id. The clip's other layers keep their order.
+
+| Argument | Required | Type | Notes |
+|---|---|---|---|
+| `clip_ids` |  | list of string |  |
+| `shared` |  | string | A shared grade's id, from list_shared_grades, in place of clip_ids: changes the shared grade, and every clip using it. |
+| `layer` | yes | string | A layer's id, from get_clip's effects: color_grade for the first, then color_grade#2 and on. |
+
+### move_grade_layer
+
+Moves one grade layer of video, image, text, path (shape), composition or adjustment clips to another place among the clip's layers: index 0 applies it first. Layers apply top to bottom, each to the picture the one before left. Other effects keep their places.
+
+| Argument | Required | Type | Notes |
+|---|---|---|---|
+| `clip_ids` |  | list of string |  |
+| `shared` |  | string | A shared grade's id, from list_shared_grades, in place of clip_ids: changes the shared grade, and every clip using it. |
+| `layer` | yes | string | A layer's id, from get_clip's effects: color_grade for the first, then color_grade#2 and on. |
+| `index` | yes | integer (≥ 0, ≤ 64) |  |
+
+### set_grade_windows
+
+Sets the windows of one grade layer of video, image, text, path (shape), composition or adjustment clips: shapes on the frame the layer is limited to, such as an ellipse round a face to brighten it, or the sky to darken it. Each window is a shape (rectangle, ellipse, bezier or gradient) with its middle x, y and its width and height as fractions of the frame; feather fades its edge inward and feather_outer outward, radius rounds a rectangle, a gradient is a straight fade across a line through x, y that covers the side above it (rotation turns it), invert takes the outside, and mode joins it to the windows before it (add, subtract, intersect or difference). The layer is limited to them unless limit is false. An empty list takes them off. layer picks the layer, else the first.
+
+| Argument | Required | Type | Notes |
+|---|---|---|---|
+| `clip_ids` |  | list of string |  |
+| `shared` |  | string | A shared grade's id, from list_shared_grades, in place of clip_ids: changes the shared grade, and every clip using it. |
+| `layer` |  | string | A layer's id, from get_clip's effects: color_grade for the first, then color_grade#2 and on. |
+| `windows` | yes | list of object with `shape`, `x`, `y`, `width`, `height`, `feather`, `feather_outer`, `radius`, `rotation`, `invert`, `mode`, `opacity`, `points`, `closed` | The windows, at most 8. |
+| `limit` |  | boolean | Whether the layer shows only inside them. Defaults to true; an empty list leaves it as it is. |
+
+### copy_grade
+
+Gives video, image, text, path (shape), composition or adjustment clips the grade of another clip: each target's grade layers are replaced by a copy of the source's, in the same order, with their windows and settings. layers copies only those named. The targets' other effects stay. One undo step.
+
+| Argument | Required | Type | Notes |
+|---|---|---|---|
+| `from_clip_id` | yes | string |  |
+| `clip_ids` | yes | list of string |  |
+| `layers` |  | list of string | The source's layers to copy, by id. Left out: all of them. |
+
+### save_grade_still
+
+Saves a clip's grade, all its layers, as a still in the project, to apply to other clips with apply_grade_still or to compare against in the Color workspace. at is the moment it was grabbed at; left out, the playhead. Returns the still's id.
+
+| Argument | Required | Type | Notes |
+|---|---|---|---|
+| `clip_id` | yes | string |  |
+| `name` |  | string (up to 60 characters) | Its name. Left out: Still 1, Still 2 and on. |
+| `at` |  | one of `{"ms": …}`, `{"frames": …}` | The timeline moment it was grabbed at. Give exactly one of ms or frames. |
+
+### apply_grade_still
+
+Gives video, image, text, path (shape), composition or adjustment clips a saved still's grade: each clip's grade layers are replaced by the still's. save_grade_still saves one; get_timeline does not list them, the still's id comes back from save_grade_still. One undo step.
+
+| Argument | Required | Type | Notes |
+|---|---|---|---|
+| `still_id` | yes | string |  |
+| `clip_ids` | yes | list of string |  |
+
+### add_audio_effect
+
+Adds a sound effect to the rack of clips, tracks, a bus or the master. Effects play in rack order, after the clip's volume, fades and voice effect. Each new effect is on, with the type's values, then the preset's, then params. Give origin to mark effects a tool or card manages, so remove_audio_effect with that origin takes back exactly those. Returns each effect's id. One undo step. The canvas, the export and render play racks; a render refuses an effect of a type this Vrimmer does not know unless --allow-unknown-behaviors leaves it out.
+
+| Argument | Required | Type | Notes |
+|---|---|---|---|
+| `target` | yes | one of `{"clip_ids": …}`, `{"track_ids": …}`, `{"bus_id": …}`, `{"master": …}` | Which rack takes the effect. Give exactly one of clip_ids (audio clips, or video clips with sound: a video clip's linked sound follows), track_ids (a track's rack plays after its clips are mixed), bus_id, or master true (the last rack before the output). |
+| `type` | yes | string | The effect's type, as list_audio_effects names it, such as amplify. |
+| `preset` |  | string | One of the type's presets, applied first. |
+| `params` |  | object | Parameter values by id, in the units list_audio_effects gives each one (dB, ms, Hz, percent 0 to 1, a ratio). On and off parameters take 0 or 1; a choice takes its index. Each is kept in its range. |
+| `index` |  | integer (≥ 0, ≤ 1000) | Where in the rack, 0 first. Defaults to last, which plays after the others. |
+| `origin` |  | string | Marks the effect as added by a tool or card, a short lower-case word such as essential. Left out, it is set by hand. |
+
+### set_audio_effect
+
+Changes a sound effect in a rack: a preset, then parameter values, turning it on or off, and its saved data. Parameters not given keep their values. An effect of a type this Vrimmer does not know can only be turned off or taken out. One undo step.
+
+| Argument | Required | Type | Notes |
+|---|---|---|---|
+| `target` | yes | one of `{"clip_ids": …}`, `{"track_ids": …}`, `{"bus_id": …}`, `{"master": …}` | Which rack holds the effect. Give exactly one of clip_ids (audio clips, or video clips with sound: a video clip's linked sound follows), track_ids (a track's rack plays after its clips are mixed), bus_id, or master true (the last rack before the output). |
+| `effect_id` | yes | string | The effect's id in that rack, as get_audio_mix lists it: its type for the first of a type ("amplify"), then "amplify#2" and on. |
+| `preset` |  | string | One of the type's presets, applied before params. |
+| `params` |  | object | Parameter values by id, in the units list_audio_effects gives each one (dB, ms, Hz, percent 0 to 1, a ratio). On and off parameters take 0 or 1; a choice takes its index. Each is kept in its range. |
+| `enabled` |  | boolean | false turns the effect off: it is kept but not heard. |
+| `data` |  | object | Members of the effect's saved data, such as a noise print or a drawn curve, by key; null takes one out. |
+
+### remove_audio_effect
+
+Takes a sound effect out of a rack, or with origin every effect added with that origin. To keep one but not hear it, use set_audio_effect with enabled false. One undo step.
+
+| Argument | Required | Type | Notes |
+|---|---|---|---|
+| `target` | yes | one of `{"clip_ids": …}`, `{"track_ids": …}`, `{"bus_id": …}`, `{"master": …}` | Which rack holds the effect. Give exactly one of clip_ids (audio clips, or video clips with sound: a video clip's linked sound follows), track_ids (a track's rack plays after its clips are mixed), bus_id, or master true (the last rack before the output). |
+| `effect_id` |  | string | The effect's id in that rack, as get_audio_mix lists it: its type for the first of a type ("amplify"), then "amplify#2" and on. |
+| `origin` |  | string | Instead of effect_id: takes out every effect added with this origin, and none set by hand. |
+
+### move_audio_effect
+
+Moves a sound effect to another place in its rack. Effects play in rack order, so an equalizer before a compressor sounds different from one after it. One undo step.
+
+| Argument | Required | Type | Notes |
+|---|---|---|---|
+| `target` | yes | one of `{"clip_ids": …}`, `{"track_ids": …}`, `{"bus_id": …}`, `{"master": …}` | Which rack holds the effect. Give exactly one of clip_ids (audio clips, or video clips with sound: a video clip's linked sound follows), track_ids (a track's rack plays after its clips are mixed), bus_id, or master true (the last rack before the output). |
+| `effect_id` | yes | string | The effect's id in that rack, as get_audio_mix lists it: its type for the first of a type ("amplify"), then "amplify#2" and on. |
+| `index` | yes | integer (≥ 0, ≤ 1000) | Its new place in the rack, 0 first, counted with it taken out. Past the end puts it last. |
+
+### set_audio_bus
+
+Makes a sound bus, or changes one. A bus mixes what tracks send or play to it, runs its own rack of effects (add_audio_effect with target bus_id), and plays to the master or another bus. Route tracks to it with set_audio_route. Returns the bus's id. One undo step.
+
+| Argument | Required | Type | Notes |
+|---|---|---|---|
+| `bus_id` |  | string | The bus to change. Leave out to make a new one. |
+| `label` |  | string | Its name in the mixer. A new bus is called Bus <n> unless given one. |
+| `gain` |  | number (≥ 0, ≤ 2) | Its level: 1 leaves it as it is, 0.5 is 6 dB quieter, 2 (the most) 6 dB louder. |
+| `pan` |  | number (≥ -1, ≤ 1) | -1 all left, 0 the middle, 1 all right. |
+| `muted` |  | boolean |  |
+| `solo` |  | boolean |  |
+| `output` |  | string | Where it plays: master, or another bus's id. A route that comes back to this bus is refused. |
+
+### remove_audio_bus
+
+Takes a sound bus out with its effects. Sends to it go with it, and tracks and buses that played through it play to the master. Refused while a locked track sends or plays to it: unlock the track first. One undo step.
+
+| Argument | Required | Type | Notes |
+|---|---|---|---|
+| `bus_id` | yes | string |  |
+
+### set_audio_route
+
+Routes audio and video tracks: where each plays (its output, the master or a bus) and how much it sends to buses as well, such as a share of the dialogue to a reverb bus. Make buses with set_audio_bus first. One undo step.
+
+| Argument | Required | Type | Notes |
+|---|---|---|---|
+| `track_ids` | yes | list of string |  |
+| `output` |  | string | Where the tracks play: master, or a bus's id. |
+| `sends` |  | list of object with `bus_id`, `level`, `pre_fader` | Every send the tracks have, replacing theirs: [] takes them all out. |
+| `update_sends` |  | list of object with `bus_id`, `level`, `pre_fader` | Sends added, or changed where a track already sends to that bus. Not with sends. |
+| `remove_sends` |  | list of string | Bus ids whose sends are taken out. |
+
+### set_audio_master
+
+Sets the master fader, the level of the whole mix after the master's rack. Put effects on the master with add_audio_effect and target master true. One undo step.
+
+| Argument | Required | Type | Notes |
+|---|---|---|---|
+| `gain` | yes | number (≥ 0, ≤ 2) | The master fader: 1 leaves the mix as it is, 0.5 is 6 dB quieter, 2 (the most) 6 dB louder. |
+
+### set_audio_quick_mix
+
+Sets the Audio workspace's quick settings on audio clips or video clips with sound: a sound type, three-band EQ, de-esser, compressor, reverb, delay, normalize, pan and a voice effect. Settings not given keep their values. For effects in a rack use add_audio_effect; for fades and ducking, set_audio_mix. One undo step.
+
+| Argument | Required | Type | Notes |
+|---|---|---|---|
+| `clip_ids` | yes | list of string |  |
+| `sound_type` |  | one of `dialogue`, `music`, `sfx`, `ambience` | Sets volume, normalizing, compressor, ducking and EQ for the kind of sound, as the Essential Sound panel does; the settings below then change it. |
+| `eq_low_db` |  | number (≥ -24, ≤ 24) | Low shelf in dB. |
+| `eq_mid_db` |  | number (≥ -24, ≤ 24) | Middle band in dB. |
+| `eq_high_db` |  | number (≥ -24, ≤ 24) | High shelf in dB. |
+| `de_esser` |  | number (≥ 0, ≤ 1) | How much harsh s sounds are tamed, 0 (off) to 1. |
+| `compressor` |  | boolean |  |
+| `compressor_threshold_db` |  | number (≥ -60, ≤ 0) | Level in dB above which the compressor turns sound down. |
+| `compressor_ratio` |  | number (≥ 1, ≤ 20) | How hard it turns down: 4 means 4 dB over the threshold comes out as 1. |
+| `reverb_mix` |  | number (≥ 0, ≤ 1) | How much room sound, 0 (none) to 1. |
+| `reverb_size` |  | number (≥ 0, ≤ 1) | How big the room, 0 small to 1 large. |
+| `delay_mix` |  | number (≥ 0, ≤ 1) | How loud the echo, 0 (none) to 1. |
+| `delay_time_ms` |  | number (≥ 10, ≤ 1500) | Milliseconds between echoes. |
+| `delay_feedback` |  | number (≥ 0, ≤ 0.9) | How much each echo repeats, 0 to 0.9. |
+| `normalize` |  | boolean | true brings the clip to an even level. |
+| `pan` |  | number (≥ -1, ≤ 1) | -1 all left, 0 the middle, 1 all right. |
+| `voice_effect` |  | one of `none`, `chipmunk`, `deep`, `echo`, `robot`, `telephone`, `megaphone`, `radio`, `reverb` | A voice effect heard on the clip, or none. |
+
+### match_loudness
+
+Measures each clip's loudness (BS.1770, integrated) as it plays up to its Loudness effect (effect_id, else its first): its volume, fades, keys, quick mix and the effects before it. Then sets that effect's gain so the clip reaches the target, adding a Loudness effect last in the clip's rack when it has none. One undo step. Refuses a clip with no sound to measure.
+
+| Argument | Required | Type | Notes |
+|---|---|---|---|
+| `clip_ids` | yes | list of string | The clips to bring to the target, each on its own. |
+| `target_lufs` |  | number (≥ -40, ≤ -5) | The loudness to reach. Defaults to the clip's Loudness effect's target, else -16 LUFS. |
+| `measured_lufs` |  | object | Loudness already measured, in LUFS, by clip id (the app's background job gives it). Clips not in it are measured now. |
+| `effect_id` |  | string | The Loudness effect to set, in each clip's rack, when a clip has more than one. Defaults to the clip's first. |
+
+### capture_noise_print
+
+Learns what a clip's noise sounds like from a stretch where only the noise plays (a pause, room tone), as it reaches the clip's Noise Reduction effect, and gives that effect the print, adding one last in the clip's rack when it has none. Noise Reduction then takes out sound like the print. One undo step.
+
+| Argument | Required | Type | Notes |
+|---|---|---|---|
+| `clip_id` | yes | string | The clip to learn the noise of. |
+| `from` | yes | one of `{"ms": …}`, `{"frames": …}` | Where the noise alone starts, on the timeline. Give exactly one of ms or frames. |
+| `to` | yes | one of `{"ms": …}`, `{"frames": …}` | Where it ends. At least 43 ms after from; a second or two is best. Give exactly one of ms or frames. |
+| `print` |  | list of any | A print already learned (the app's background job gives it). Without it the range is measured now. |
+| `effect_id` |  | string | The Noise Reduction effect to give the print, when the clip has more than one. Defaults to its first. |
+
+### auto_balance
+
+Balances the colour of video, image or adjustment clips so that what should be grey is grey: sets Temperature and Tint on a grade layer. With point, the colour at that point of the picture is made grey exactly; without, the picture's near-grey areas are found and balanced, and a picture with little that is grey is changed only a little and says so. Reads the frame entering the layer (the clip's own picture for the first layer). The values stay editable with set_grade. One undo step.
+
+| Argument | Required | Type | Notes |
+|---|---|---|---|
+| `clip_ids` | yes | list of string |  |
+| `layer` |  | string | A grade layer's id, from get_clip's effects: color_grade for the first, then color_grade#2 and on. Left out: the first layer, made when the clip has none. |
+| `point` |  | object with `x`, `y` | A point of the clip's picture that should be grey (a wall, a shirt, a cloud). Left out: the whole frame is read. |
+| `values` |  | object | Optional white balance answers keyed by clip ID, as the Color workspace's analysis answers them; filled in automatically when prepared by the runner or CLI. |
+
+### auto_contrast
+
+Stretches the tone of video, image or adjustment clips so the picture runs from black to white: sets the RGB curve of a grade layer from the picture's darkest and brightest parts, pushing at most half a percent of the frame to pure black and half a percent to pure white, and never more than doubling the contrast. Reads the frame entering the layer. The curve stays editable with set_grade or set_color_curve. One undo step.
+
+| Argument | Required | Type | Notes |
+|---|---|---|---|
+| `clip_ids` | yes | list of string |  |
+| `layer` |  | string | A grade layer's id, from get_clip's effects: color_grade for the first, then color_grade#2 and on. Left out: the first layer, made when the clip has none. |
+| `values` |  | object | Optional auto contrast answers keyed by clip ID, as the Color workspace's analysis answers them; filled in automatically when prepared by the runner or CLI. |
+
+### match_color
+
+Makes video, image or adjustment clips sit beside a reference clip: matches their tone (black, shadows, middle, highlights, white), the colour of their greys in shadows, midtones and highlights, and how colourful they are. It matches the light, not the content, so a big red thing in the reference does not turn the clips red. Writes onto a grade layer named Match, added after the clip's other layers, so the clip's own grade is untouched and the layer's mix can soften the match; running it again replaces that layer's match values. strength 0 to 100 scales the whole match. The reference is read through its own grade layers; layers limited to a matte, and its other effects, are not seen. One undo step.
+
+| Argument | Required | Type | Notes |
+|---|---|---|---|
+| `clip_ids` | yes | list of string |  |
+| `reference_clip_id` | yes | string | The clip to match to. |
+| `strength` |  | number (≥ 0, ≤ 100) | How far to match, 0 to 100. Defaults to 100. |
+| `values` |  | object | Optional shot match answers keyed by clip ID, as the Color workspace's analysis answers them; filled in automatically when prepared by the runner or CLI. |
+
+### pick_grade_colors
+
+Limits a grade layer to colours picked from the picture: reads the frame entering the layer at each point, keeps up to eight colours that cover them, and limits the layer to what is like them (qual_mode 3, layer_limit 1). set_grade then widens or softens the pick with qual_color_tolerance, qual_color_softness and qual_color_lightness. add keeps the colours picked before. Returns the layer and its colours. One undo step.
+
+| Argument | Required | Type | Notes |
+|---|---|---|---|
+| `clip_id` | yes | string |  |
+| `layer` |  | string | A grade layer's id, from get_clip's effects: color_grade for the first, then color_grade#2 and on. Left out: the first layer, made when the clip has none. A layer of the clip's shared grade is shared:<grade>/<layer>, such as shared:shared1/color_grade, and changes every clip using it. |
+| `at` |  | one of `{"ms": …}`, `{"frames": …}` | The time on the timeline of the frame to read. Left out: the playhead, or the clip's middle when it is not over the clip. Give exactly one of ms or frames. |
+| `points` | yes | list of list of number (≥ 0, ≤ 1) | Points of the clip's picture to pick, each [x, y] from 0 to 1 from its top left. |
+| `add` |  | boolean | Adds to the colours picked before. Defaults to false: these colours replace them. |
+| `colors` |  | list of list of number (≥ 0, ≤ 1) | The colours at the points as they enter the layer, each [red, green, blue] from 0 to 1; filled in automatically when prepared by the runner or CLI. |
+| `note` |  | string | Filled in with the colours: what the reading could not see. |
+
+### save_grade_version
+
+Keeps a clip's grade as it is and goes on in a new version of it, so another look can be tried and compared. The first time, the grade so far becomes Version 1. A version holds every grade layer, the clip's shared grade and the layers' keyframes; only the one in use shows. switch_grade_version goes back to another. Returns the new version's id. One undo step.
+
+| Argument | Required | Type | Notes |
+|---|---|---|---|
+| `clip_id` | yes | string |  |
+| `name` |  | string (up to 60 characters) | The new version's name. Left out: Version 2, Version 3 and on. |
+
+### switch_grade_version
+
+Puts another of a clip's grade versions in use: its layers and their keyframes take the place of the grade now on the clip, which is kept in the version left. list_grade_versions lists them. One undo step.
+
+| Argument | Required | Type | Notes |
+|---|---|---|---|
+| `clip_id` | yes | string |  |
+| `version` | yes | string | A grade version's id, from list_grade_versions, such as v1. |
+
+### rename_grade_version
+
+Gives one of a clip's grade versions another name.
+
+| Argument | Required | Type | Notes |
+|---|---|---|---|
+| `clip_id` | yes | string |  |
+| `version` | yes | string | A grade version's id, from list_grade_versions, such as v1. |
+| `name` | yes | string (up to 60 characters) | Its name. |
+
+### remove_grade_version
+
+Takes one of a clip's grade versions out, for good but for undo. Not the one in use: switch to another first.
+
+| Argument | Required | Type | Notes |
+|---|---|---|---|
+| `clip_id` | yes | string |  |
+| `version` | yes | string | A grade version's id, from list_grade_versions, such as v1. |
+
+### share_grade
+
+Makes a shared grade of a clip's grade layers: one grade kept in the project that many clips use, so a change to it changes them all. The clip uses it from then on, in place of the layers taken. use_shared_grade puts it on other clips; set_grade, set_grade_windows and the layer tools change it with shared in place of clip_ids. An animated layer stays animated: its keyframes become the project's, at the same times, for set_keyframe at shared/<grade>/<layer>/<setting> without clip_id. A clip that uses a shared grade already is refused. Returns the shared grade's id. One undo step.
+
+| Argument | Required | Type | Notes |
+|---|---|---|---|
+| `clip_id` | yes | string |  |
+| `name` |  | string (up to 60 characters) | Its name. Left out: Shared grade 1, Shared grade 2 and on. |
+| `layers` |  | list of string | The clip's layers to share, by id. Left out: all of them. |
+
+### use_shared_grade
+
+Puts a shared grade on video, image, text, path (shape), composition or adjustment clips, beside their own grade layers. A clip takes one shared grade: one that uses another takes this one instead. enabled false keeps it on the clips without showing it. One undo step.
+
+| Argument | Required | Type | Notes |
+|---|---|---|---|
+| `grade` | yes | string | A shared grade's id, from list_shared_grades, such as shared1. |
+| `clip_ids` | yes | list of string |  |
+| `place` |  | one of `before`, `after` | Whether it applies before the clip's own layers or after them. Defaults to after. |
+| `enabled` |  | boolean | Whether it shows. Defaults to true. |
+
+### unshare_grade
+
+Gives a clip its own copy of the shared grade it uses, in the same place: it looks the same, and changes to the shared grade no longer reach it. An animated grade's keyframes are copied onto the clip. One undo step.
+
+| Argument | Required | Type | Notes |
+|---|---|---|---|
+| `clip_id` | yes | string |  |
+
+### rename_shared_grade
+
+Gives a shared grade another name.
+
+| Argument | Required | Type | Notes |
+|---|---|---|---|
+| `grade` | yes | string | A shared grade's id, from list_shared_grades, such as shared1. |
+| `name` | yes | string (up to 60 characters) | Its name. |
+
+### remove_shared_grade
+
+Takes a shared grade out of the project. Every clip using it gets its own copy first, with its keyframes, so nothing looks different. An animated one used inside a compound clip is refused. One undo step.
+
+| Argument | Required | Type | Notes |
+|---|---|---|---|
+| `grade` | yes | string | A shared grade's id, from list_shared_grades, such as shared1. |
+
+### crop_canvas
+
+Makes the canvas the box x, y, width, height, in pixels of the canvas as it is (get_timeline and project_status give its size). Every clip is moved, sized and turned, with its keys, so the picture under the box stays where it was. Nothing is thrown away: clips keep their whole pictures, and a later box past the canvas's edges brings back what this one left out or adds room. Each side becomes an even number from 16 to 16384. When the canvas's shape or angle changes, 3D layers, layers placed by a live link or an expression, and pictures stretched to the canvas are refused by name, and nothing changes.
+
+| Argument | Required | Type | Notes |
+|---|---|---|---|
+| `x` | yes | number | The box's left edge. Below 0 adds room on the left. |
+| `y` | yes | number | The box's top edge. Below 0 adds room above. |
+| `width` | yes | number | The box's width. |
+| `height` | yes | number | The box's height. |
+| `angle` |  | number (≥ -180, ≤ 180) | Degrees the picture turns clockwise under the box, about the box's middle, to straighten it. Defaults to 0. |
+
+### resize_canvas
+
+Changes the canvas's size in pixels with everything on it. Give width and height, both even, or scale. At another shape everything keeps its own shape, as large as fits, in the middle; crop_canvas changes the shape by cutting instead. 3D layers, layers placed by a live link or an expression, and pictures stretched to the canvas are refused by name when the shape changes.
+
+| Argument | Required | Type | Notes |
+|---|---|---|---|
+| `width` |  | integer (≥ 16, ≤ 16384) | The canvas's new width, even. |
+| `height` |  | integer (≥ 16, ≤ 16384) | The canvas's new height, even. |
+| `scale` |  | number (≥ 0.01, ≤ 100) | The new size over the size it is, in place of width and height: 0.5 is half. |
+
+### add_paint_layer
+
+Adds an empty layer to paint on with paint_stroke. It is a clip on its own track, so it moves, scales, blends, fades, and takes masks, grades and effects as any clip does. Left alone it goes over the topmost clip at the playhead, for that clip's length, on a new track right above it. Its reveal (0 to 100) draws the strokes on: key it with set_keyframe at data/paint/reveal. Returns the new clip's id. One undo step.
+
+| Argument | Required | Type | Notes |
+|---|---|---|---|
+| `name` |  | string | The layer's name. Defaults to Paint. |
+| `at_ms` |  | integer (≥ 0) | Where it begins on the timeline. Defaults to the start of the clip it goes over, or the playhead. |
+| `duration_ms` |  | integer (≥ 1) | Defaults to the end of the clip it goes over, or 5 seconds. |
+| `track` |  | string | A video track's id to put it on, free at that time. Defaults to a new one. |
+| `page` |  | list of integer (≥ 16, ≤ 16384) | The layer's own [width, height] in pixels, which the strokes are fractions of. Defaults to the project's frame. |
+| `reveal` |  | number (≥ 0, ≤ 100) | How much of the strokes' whole length is drawn, in order. Defaults to 100, all of it. |
+
+### paint_stroke
+
+Paints one brush stroke on a paint layer, over the strokes before it, or erases with blend erase. The path is kept as a smooth line through the points. Returns the stroke's id. One undo step.
+
+| Argument | Required | Type | Notes |
+|---|---|---|---|
+| `clip_id` | yes | string | A paint layer, from add_paint_layer. |
+| `points` | yes | list of list of number (≥ -4, ≤ 4) | The stroke's path, [[x, y], ...] or [[x, y, pressure], ...]: fractions of the clip's own picture before its crop and placement, 0, 0 its top left and 1, 1 its bottom right, pressure 0 to 1. One point is one dab. |
+| `color` |  | array or string | [red, green, blue] or [red, green, blue, opacity], each 0 to 1, or "#RRGGBB" or "#RRGGBBAA". Defaults to white. |
+| `blend` |  | one of `normal`, `erase` | erase takes paint away from the strokes before it. Defaults to normal. |
+| `size` |  | number (≥ 0.0005, ≤ 1) | The brush's diameter as a fraction of the picture's long edge. Defaults to 0.02. |
+| `hardness` |  | number (≥ 0, ≤ 1) | Where the edge starts to fall off, as a fraction of the radius: 1 is a hard edge. Defaults to 0.5. |
+| `opacity` |  | number (≥ 0, ≤ 1) | The most this stroke lays down, however often it crosses itself. Defaults to 1. |
+| `flow` |  | number (≥ 0, ≤ 1) | What one dab lays down; a low flow builds up. Defaults to 1. |
+| `spacing` |  | number (≥ 0.02, ≤ 1) | A dab every this fraction of the diameter. Defaults to 0.1. |
+| `pressure_size` |  | number (≥ 0, ≤ 1) | How far a point's pressure scales the size. Defaults to 0, not at all. |
+| `pressure_opacity` |  | number (≥ 0, ≤ 1) | How far a point's pressure scales the opacity. Defaults to 0, not at all. |
+
+### paint_matte
+
+Paints where a grade layer shows, and turns the layer's limit on: only where it is painted when nothing else limits the layer, or that much more or less of what its windows, colours or subject select. Strokes are laid last, in order. Dodge, burn and sponge are this on a layer that lifts or lowers exposure or changes saturation. It does not follow motion. Returns the stroke's id and its layer. One undo step.
+
+| Argument | Required | Type | Notes |
+|---|---|---|---|
+| `clip_id` | yes | string |  |
+| `points` | yes | list of list of number (≥ -4, ≤ 4) | The stroke's path, [[x, y], ...] or [[x, y, pressure], ...]: fractions of the clip's own picture before its crop and placement, 0, 0 its top left and 1, 1 its bottom right, pressure 0 to 1. One point is one dab. |
+| `layer` |  | string | A grade layer's id, such as color_grade or color_grade#2. Defaults to the clip's first grade layer, made when there is none. |
+| `mode` |  | one of `add`, `subtract` | subtract takes the stroke out of where the layer shows. Defaults to add. |
+| `size` |  | number (≥ 0.0005, ≤ 1) | The brush's diameter as a fraction of the picture's long edge. Defaults to 0.02. |
+| `hardness` |  | number (≥ 0, ≤ 1) | Where the edge starts to fall off, as a fraction of the radius: 1 is a hard edge. Defaults to 0.5. |
+| `opacity` |  | number (≥ 0, ≤ 1) | The most this stroke lays down, however often it crosses itself. Defaults to 1. |
+| `flow` |  | number (≥ 0, ≤ 1) | What one dab lays down; a low flow builds up. Defaults to 1. |
+| `spacing` |  | number (≥ 0.02, ≤ 1) | A dab every this fraction of the diameter. Defaults to 0.1. |
+| `pressure_size` |  | number (≥ 0, ≤ 1) | How far a point's pressure scales the size. Defaults to 0, not at all. |
+| `pressure_opacity` |  | number (≥ 0, ≤ 1) | How far a point's pressure scales the opacity. Defaults to 0, not at all. |
+
+### set_matte_flood
+
+Limits a grade layer to the parts of a picture whose colour is like the colour at a point, as a magic wand does, and turns the layer's limit on. Pictures only: on a video the frames differ, so use pick_grade_colors there. get_strokes with in matte gives the seeds a layer has. Returns the layer's id. One undo step.
+
+| Argument | Required | Type | Notes |
+|---|---|---|---|
+| `clip_id` | yes | string |  |
+| `layer` |  | string | A grade layer's id, such as color_grade or color_grade#2. Defaults to the clip's first grade layer, made when there is none. |
+| `seeds` | yes | list of object with `x`, `y`, `tolerance`, `contiguous`, `mode` | Every seed the layer should have, in place of those it has; an empty list takes them off. x and y are fractions of the picture, 0, 0 its top left. |
+
+### remove_stroke
+
+Takes strokes out of a paint layer, a painted matte, a retouch layer or the liquify: the ones named, or every one with all. The others stay as they are. One undo step.
+
+| Argument | Required | Type | Notes |
+|---|---|---|---|
+| `clip_id` | yes | string |  |
+| `in` | yes | one of `paint`, `matte`, `retouch`, `liquify` | Which strokes: a paint layer's, a grade layer's painted matte, a retouch layer's marks, or the liquify's. |
+| `layer` |  | string | For matte, a grade layer's id, the first left out. For retouch, a retouch layer's id, the last left out. |
+| `id` |  | string or array | A stroke's id such as s12, or a list of them, from get_strokes. |
+| `all` |  | boolean | Every stroke there, in place of id. |
+
+### add_retouch_layer
+
+Adds an empty retouch layer to a picture or a video clip, after the ones it has. Repairs on separate layers can be turned off or faded apart. retouch_mark makes the first one by itself. Returns the layer's id. One undo step.
+
+| Argument | Required | Type | Notes |
+|---|---|---|---|
+| `clip_id` | yes | string |  |
+| `name` |  | string | Its name. Left out: Retouch, Retouch 2 and on. |
+
+### set_retouch_layer
+
+Renames a retouch layer, turns it on or off, or sets its mix, how much of the repair shows. The mix can be keyed with set_keyframe at effect/<layer>/layer_mix. One undo step.
+
+| Argument | Required | Type | Notes |
+|---|---|---|---|
+| `clip_id` | yes | string |  |
+| `layer` | yes | string | A retouch layer's id, such as retouch or retouch#2. |
+| `name` |  | string | Its name. Empty goes back to Retouch, Retouch 2. |
+| `enabled` |  | boolean |  |
+| `mix` |  | number (≥ 0, ≤ 100) | 100 is the whole repair. |
+
+### remove_retouch_layer
+
+Takes a retouch layer out with all its marks and its keyframes. One undo step.
+
+| Argument | Required | Type | Notes |
+|---|---|---|---|
+| `clip_id` | yes | string |  |
+| `layer` | yes | string | A retouch layer's id, such as retouch or retouch#2. |
+
+### move_retouch_layer
+
+Puts a retouch layer in another place among the clip's retouch layers. They are applied in order, each reading what the one before it left. One undo step.
+
+| Argument | Required | Type | Notes |
+|---|---|---|---|
+| `clip_id` | yes | string |  |
+| `layer` | yes | string | A retouch layer's id, such as retouch or retouch#2. |
+| `to` | yes | integer (≥ 0, ≤ 1000) | Its place, 0 the first. |
+
+### retouch_mark
+
+Repairs a place on a picture or a video: clone, heal or fill, along a brush stroke (points) or over an area. It works on the clip's own picture before its colour, and reads the picture as the marks before it left it. A video takes 16 marks, clone and heal only, and they do not follow motion. Returns the mark's id and its layer. One undo step.
+
+| Argument | Required | Type | Notes |
+|---|---|---|---|
+| `clip_id` | yes | string |  |
+| `kind` | yes | one of `clone`, `heal`, `fill` | clone copies the picture from source. heal copies, then takes on the tone around where it lands. fill removes what is there and fills it from the rest of the picture. |
+| `layer` |  | string | A retouch layer's id. Defaults to the last one, made when there is none. |
+| `points` |  | list of list of number (≥ -4, ≤ 4) | The path to brush along, [[x, y], ...] or [[x, y, pressure], ...]: fractions of the clip's own picture before its crop and placement, 0, 0 its top left and 1, 1 its bottom right, pressure 0 to 1. One point is one dab. |
+| `area` |  | list of list of number (≥ -4, ≤ 4) | In place of points: the outline of an area to mark, at least three points, closed by itself. |
+| `feather` |  | number (≥ 0, ≤ 1) | With area: how far its edge fades, as a fraction of the picture's long edge. Defaults to 0. |
+| `source` |  | list of number (≥ -4, ≤ 4) | For clone and heal: how far away to copy from, [across, down] in fractions of the picture. [0.1, 0] copies from a tenth of the picture to the right. |
+| `seed` |  | integer (≥ 0, ≤ 2147483647) | For fill: another number is another answer. Defaults to 1. |
+| `size` |  | number (≥ 0.0005, ≤ 1) | The brush's diameter as a fraction of the picture's long edge. Defaults to 0.02. |
+| `hardness` |  | number (≥ 0, ≤ 1) | Where the edge starts to fall off, as a fraction of the radius: 1 is a hard edge. Defaults to 0.5. |
+| `opacity` |  | number (≥ 0, ≤ 1) | The most this stroke lays down, however often it crosses itself. Defaults to 1. |
+| `flow` |  | number (≥ 0, ≤ 1) | What one dab lays down; a low flow builds up. Defaults to 1. |
+| `spacing` |  | number (≥ 0.02, ≤ 1) | A dab every this fraction of the diameter. Defaults to 0.1. |
+| `pressure_size` |  | number (≥ 0, ≤ 1) | How far a point's pressure scales the size. Defaults to 0, not at all. |
+| `pressure_opacity` |  | number (≥ 0, ≤ 1) | How far a point's pressure scales the opacity. Defaults to 0, not at all. |
+
+### liquify_stroke
+
+Warps a picture or a video with one brush stroke. A clip has one liquify, made with the first stroke; set_liquify sets how much of it shows. Returns the stroke's id. One undo step.
+
+| Argument | Required | Type | Notes |
+|---|---|---|---|
+| `clip_id` | yes | string |  |
+| `kind` | yes | one of `push`, `twirl`, `pinch`, `bloat`, `restore` | push drags the picture along the path, twirl turns it, pinch draws it in, bloat swells it, restore takes the warp away. |
+| `points` | yes | list of list of number (≥ -4, ≤ 4) | The path to brush along, [[x, y], ...] or [[x, y, pressure], ...]: fractions of the clip's own picture before its crop and placement, 0, 0 its top left and 1, 1 its bottom right, pressure 0 to 1. One point is one dab. |
+| `strength` |  | number (≥ 0, ≤ 1) | Defaults to 0.5. |
+| `size` |  | number (≥ 0.0005, ≤ 1) | The brush's diameter as a fraction of the picture's long edge. Defaults to 0.1. |
+| `hardness` |  | number (≥ 0, ≤ 1) | Where the edge starts to fall off, as a fraction of the radius: 1 is a hard edge. Defaults to 0.5. |
+| `opacity` |  | number (≥ 0, ≤ 1) | The most this stroke lays down, however often it crosses itself. Defaults to 1. |
+| `flow` |  | number (≥ 0, ≤ 1) | What one dab lays down; a low flow builds up. Defaults to 1. |
+| `spacing` |  | number (≥ 0.02, ≤ 1) | A dab every this fraction of the diameter. Defaults to 0.1. |
+| `pressure_size` |  | number (≥ 0, ≤ 1) | How far a point's pressure scales the size. Defaults to 0, not at all. |
+| `pressure_opacity` |  | number (≥ 0, ≤ 1) | How far a point's pressure scales the opacity. Defaults to 0, not at all. |
+
+### set_liquify
+
+Turns a clip's liquify on or off, or sets its amount, how much of the warp shows. The amount can be keyed with set_keyframe at effect/liquify/amount, so the warp grows in. One undo step.
+
+| Argument | Required | Type | Notes |
+|---|---|---|---|
+| `clip_id` | yes | string |  |
+| `enabled` |  | boolean |  |
+| `amount` |  | number (≥ 0, ≤ 100) | 100 is the whole warp. |

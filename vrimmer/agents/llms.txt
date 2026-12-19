@@ -1,6 +1,6 @@
 # Vrimmer
 
-> Video editor for macOS on Apple silicon that AI agents edit through one validated edit API (220 tools): Etto, MCP, the `vrimmer` CLI and Python. Version 1.1.2. Read AGENTS.md first: ask the user which route, and render only with the approved revision token.
+> Video editor for macOS on Apple silicon that AI agents edit through one validated edit API (274 tools): Etto, MCP, the `vrimmer` CLI and Python. Version 1.1.3. Read AGENTS.md first: ask the user which route, and render only with the approved revision token.
 
 ## Start
 
@@ -8,7 +8,7 @@
 - [manifest.json](manifest.json): version, build, commit and every file, for programs
 - [tools.json](tools.json): every tool and its JSON Schema, from this build's CLI
 - [mcp/README.md](mcp/README.md): MCP setups for common clients
-- [python/vrimmer-1.1.2-py3-none-any.whl](python/vrimmer-1.1.2-py3-none-any.whl): the Python package
+- [python/vrimmer-1.1.3-py3-none-any.whl](python/vrimmer-1.1.3-py3-none-any.whl): the Python package
 
 ## Guides
 
@@ -23,6 +23,10 @@
 - [docs/guides/TEMPLATES.md](docs/guides/TEMPLATES.md): Templates (.vrimmertemplate)
 - [docs/guides/PROJECT_FORMAT.md](docs/guides/PROJECT_FORMAT.md): The .vrim project file
 - [docs/guides/BLENDER.md](docs/guides/BLENDER.md): The Blender bridge and 3D models
+- [docs/guides/CREATOR_FINISH.md](docs/guides/CREATOR_FINISH.md): Creator Finish
+- [docs/guides/KENR_SHADING_GRAPHS.md](docs/guides/KENR_SHADING_GRAPHS.md): Kenr Shading Graphs
+- [docs/guides/KEYFRAMING.md](docs/guides/KEYFRAMING.md): Keyframing
+- [docs/guides/PAINT_AND_RETOUCH.md](docs/guides/PAINT_AND_RETOUCH.md): Paint And Retouch
 - [docs/guides/STORY_PASS.md](docs/guides/STORY_PASS.md): Story Pass
 
 ## Skills

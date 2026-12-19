@@ -49,7 +49,20 @@
         },
         "canvas_aspect_ratio": { "type": ["number", "null"], "exclusiveMinimum": 0 },
         "settings": { "type": "object" },
-        "metadata": { "type": "object" }
+        "metadata": { "type": "object" },
+        "audioBuses": {
+          "type": "array",
+          "description": "Sound buses: each mixes what tracks send or play to it, runs its own rack of effects and plays to the master or another bus. Absent when there are none.",
+          "items": { "$ref": "#/$defs/audioBus" }
+        },
+        "audioMaster": {
+          "type": "object",
+          "description": "The master: its rack of effects and its fader. Absent when it has no effects and its gain is 1.",
+          "properties": {
+            "gain": { "type": "number", "minimum": 0, "maximum": 2 },
+            "audioEffects": { "$ref": "#/$defs/audioRack" }
+          }
+        }
       }
     },
     "asset": {
@@ -95,7 +108,8 @@
             "angle": { "$ref": "#/$defs/positiveInteger" },
             "group": { "$ref": "#/$defs/positiveInteger" },
             "link": { "$ref": "#/$defs/positiveInteger" },
-            "select": { "$ref": "#/$defs/positiveInteger" }
+            "select": { "$ref": "#/$defs/positiveInteger" },
+            "bus": { "$ref": "#/$defs/positiveInteger" }
           }
         },
         "tracks": { "type": "array", "items": { "$ref": "#/$defs/track" } },
@@ -115,6 +129,13 @@
         "isLocked": { "type": "boolean" },
         "isSolo": { "type": "boolean" },
         "isHidden": { "type": "boolean" },
+        "audioEffects": { "$ref": "#/$defs/audioRack" },
+        "audioSends": {
+          "type": "array",
+          "description": "What an audio or video track sends to buses as well as playing to its output.",
+          "items": { "$ref": "#/$defs/audioSend" }
+        },
+        "audioOutput": { "type": "string", "description": "The bus the track plays through. Absent: the master." },
         "clips": { "type": "array", "items": { "$ref": "#/$defs/clip" } }
       }
     },
@@ -152,7 +173,53 @@
         "speed": { "type": "number", "exclusiveMinimum": 0 },
         "linkedClipId": { "type": ["string", "null"] },
         "groupId": { "type": ["string", "null"] },
-        "linkId": { "type": ["string", "null"] }
+        "linkId": { "type": ["string", "null"] },
+        "audioEffects": { "$ref": "#/$defs/audioRack" }
+      }
+    },
+    "audioRack": {
+      "type": "array",
+      "description": "Sound effects in the order they play. Absent when empty.",
+      "items": { "$ref": "#/$defs/audioEffect" }
+    },
+    "audioEffect": {
+      "type": "object",
+      "required": ["id", "type"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "description": "Unique in its rack: the type, then type#2 and on." },
+        "type": { "type": "string", "minLength": 1, "description": "An effect of the effect table. A type this Vrimmer does not know is kept as it was saved." },
+        "enabled": { "type": "boolean" },
+        "params": {
+          "type": "object",
+          "description": "Parameter values by id, in the table's units. A value at the table's default is left out.",
+          "additionalProperties": { "type": "number" }
+        },
+        "preset": { "type": "string", "description": "The preset last applied, until a value is changed." },
+        "data": { "type": "object", "description": "What the effect saves besides numbers, such as a noise print." },
+        "origin": { "type": "string" }
+      }
+    },
+    "audioBus": {
+      "type": "object",
+      "required": ["id"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "description": "b and a number, never used again in the project." },
+        "label": { "type": "string" },
+        "gain": { "type": "number", "minimum": 0, "maximum": 2 },
+        "pan": { "type": "number", "minimum": -1, "maximum": 1 },
+        "isMuted": { "type": "boolean" },
+        "isSolo": { "type": "boolean" },
+        "audioEffects": { "$ref": "#/$defs/audioRack" },
+        "output": { "type": "string", "description": "Another bus it plays through. Absent: the master. Never a loop." }
+      }
+    },
+    "audioSend": {
+      "type": "object",
+      "required": ["bus"],
+      "properties": {
+        "bus": { "type": "string", "minLength": 1 },
+        "level": { "type": "number", "minimum": 0, "maximum": 2 },
+        "preFader": { "type": "boolean" }
       }
     },
     "keyframe": {

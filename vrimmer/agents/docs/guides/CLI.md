@@ -30,7 +30,7 @@ on the machine and `built_from`, the commit the CLI was built from; inside a git
 checkout whose `vrimmer_core` has moved on since, it says `"stale": true`: run
 `tool/build_cli.sh` again.
 
-Other platforms: Vrimmer targets macOS and iOS on Metal (ADR 0015).
+The standalone CLI above is for macOS. The iOS app shares the native core. Headless Linux does not yet provide the Apple media/render CLI.
 
 ## For agents
 
@@ -51,7 +51,7 @@ function-calling APIs accept, so each edit tool can be offered to a model direct
 | What | Behaviour |
 | --- | --- |
 | Result | One JSON object on stdout: `{"ok":true,...}` or `{"ok":false,"error":{...}}` |
-| Progress | JSON lines on stderr. Set `VRIMMER_VERBOSE=1` for engine logs too |
+| Progress | JSON lines on stderr. For extra native engine logs, set `VRIMMER_NATIVE_LOGS=1` |
 | Exit codes | 0 ok, 1 edit refused, 2 bad usage, 3 something missing, 4 render failed |
 | Failed edits | Nothing is saved. The error names the step, the tool and the argument. `errors` lists every step with a bad tool or bad arguments, found before anything runs |
 | Revisions | Each project state has a `revision`, the same one the app and its agent server give (`vrimmer live get_timeline`). Media paths inside the project folder count relative to it, so moving the folder keeps the revision. `--expect <revision>` refuses the edit if the project has changed since |
@@ -113,6 +113,7 @@ Use `--dry-run` to see the diff without saving anything.
 
 | Command | What it does |
 | --- | --- |
+| `new FILE --from MEDIA [--fps N] [--name N] [--force] [--open]` | A project at a picture's or a video's own size, turned as it is shown. A picture makes a photo project: one frame long, the picture on it. A video gives its size and frame rate, and is not placed. `--ratio` and `--resolution` are refused beside it |
 | `new FILE [--ratio 9:16] [--fps 30] [--resolution 720p\|1080p\|4K] [--name N] [--force] [--open]` | Create a project. It is not shown in Vrimmer until its first edit, which shows it as every edit does; `--open` shows it at once |
 | `info FILE` | Size, length, tracks, revision and history |
 | `validate FILE` | Check the file and find missing media |
@@ -190,10 +191,11 @@ The `media` commands write the kind of file their output's name says, and refuse
 
 | Command | What it does |
 | --- | --- |
-| `frame FILE OUT.png [--at T] [--width N] [--height N] [--background C] [--cache DIR]` | One finished frame. With `--cache`, a frame made from the same inputs comes from that folder, and the answer says `cache: hit` or `miss` |
+| `frame FILE OUT.png [--at T] [--width N] [--height N] [--background C] [--cache DIR] [--bits 8\|16] [--quality 0..1] [--metadata all\|no_location\|none]` | One finished frame, as a PNG, JPEG, HEIC or TIFF by the name's ending. `--bits 16` is for PNG and TIFF. `--metadata` is what a photo project's picture passes on (default `no_location`). With `--cache`, a frame made from the same inputs comes from that folder, and the answer says `cache: hit` or `miss` |
 | `frame FILE OUT.png --view '{"display":"clay"}'` | The 3D scene from a camera of your own, to check a model from any side. It is not a frame of the film, and the answer has a `view` object that says so. See [Looking at 3D from any side](#looking-at-3d-from-any-side) |
 | `sheet FILE OUT.png [--count 8 \| --times 0,1.5,3] [--columns 4]` | Several frames on one image |
 | `play-check FILE` | Builds the player for the whole timeline, as Play does, and waits until it is ready, without rendering: `{"plays": true, "build_ms", "ready_ms", "duration_ms"}`, or `does_not_play` (exit 1) with every clip the player refuses in `error.refusals` (`clip_id`, `file`, `reason`, `message`). `frame` and `sheet` read only the clips near their moment, so they draw while Play may not |
+| `mattes FILE` | Makes the subject mattes the project needs: for each video clip with a grade layer limited to the person or the subject (`matte_subject`), a movie of where that is in every frame, kept in the caches folder by the file's version. It takes about as long as looking at every frame does, with progress on stderr, and makes each movie once. `{"made": [{"clip_id", "source", "subject", "path"}], "ready": N}`. `frame` draws such a layer unlimited until its movie is there; `render` and its `--dry-run` refuse and name the clip and this command |
 | `render FILE OUT.mp4 --dry-run` | Read the approval token without rendering: `approval` is `revision.inputs`, the timeline `revision` and the identity of every input the render reads (`inputs`). Record it before asking the user to approve the finished project. It reads each input file once; a file not written since an earlier check is not read again. |
 | `render FILE OUT.mp4 --approved-revision REVISION [--from T] [--to T] [--width N] [--height N] [--fps N] [--quality low\|medium\|high\|best] [--target-mb N] [--background C] [--no-burn] [--lufs N [--true-peak N]] [--no-cache]` | Render what the user approved; `REVISION` is the `approval` token. `--lufs` masters the sound with a limiter keeping true peaks under `--true-peak` (default -1 dBTP). Every render, the app's Export sheet too, holds a mix that would pass -1 dBFS (as effects stacked on loud words can) under it before the sound is written, WAV and `--audio` included, and the result says so in `limited` (`peak_before_db`, `most_reduction_db`, `ceiling_db`); a mix that stays under it comes out sample for sample as mixed, and `--no-limit` keeps any mix as mixed. The canvas's playback is not limited yet (why). A whole-timeline render reuses segments that haven't changed since an earlier render; `--no-cache` renders everything. See [Approval covers every input](#approval-covers-every-input) and [Renders reuse unchanged segments](#renders-reuse-unchanged-segments). |
 | `render FILE OUT.mp4 --approved-revision REVISION --tier standard\|high\|path_traced` | Draw 3D at this quality in place of the timeline's own (`set_render_quality`). The approval covers it, so pass it to the dry run too. The result says the `tier`, `samples` and `bounces`. A frame that cannot be drawn at its tier ends the render with an error naming the frame, the tier and why (`frame_out_of_memory`, `frame_tier_unsupported`, `frame_not_drawn`): no frame is drawn at a lower one. `frame` takes `--tier` too, and says `exact`, `samples_done`, `samples_wanted` and `tier` |
@@ -209,6 +211,29 @@ The `media` commands write the kind of file their output's name says, and refuse
 | `render FILE OUT.mov --approved-revision REVISION --transparent` | Render with alpha, as ProRes 4444, on a clear canvas. Needs no main-track clip, so overlays alone work. macOS and iOS only |
 | `export FILE OUT.otio\|.fcpxml\|.edl\|.jsx` | Hand the cut to another editor. `.jsx` is an After Effects script |
 | `import IN.otio\|.fcpxml\|.fcpxmld\|.edl\|.jsx OUT.vrim` | Bring a cut in. Vrimmer reads `Info.fcpxml` from a Final Cut bundle. A `.jsx` imports only what Vrimmer wrote |
+
+### Fog and light shafts
+
+Select the camera and raise **Haze** to reveal the controls. In a plan, both
+`add_camera` and `set_camera` accept the same settings. For a low layer of
+cool mist, try this step on a camera named `c9`.
+
+```json
+{"tool":"set_camera","arguments":{
+  "clip_id":"c9","haze":0.38,"haze_glow":0.75,
+  "haze_height":-0.12,"haze_falloff":9,"haze_tint":"#A3C9FF",
+  "haze_ambient":0.17,"haze_extinction":1
+}}
+```
+
+- **Height falloff** counts how many times density halves over one canvas height. Set it to zero for uniform haze.
+- **Fog height** sets where thinning starts. A value of −0.12 puts the full-density fog 12% of a canvas height below centre. The layer stays in world space as the camera moves.
+- **Ambient fill** lights the air evenly, including in scenes without lamps. Start near 0.05 for a subtle fill.
+- **Lamp extinction** controls how much light the air absorbs on the way from a local lamp to the scattering point. One applies full attenuation. Sunlight stays constant.
+- **Haze tint** colours the scattered light. White preserves lamp colours. Black leaves only the dimming of distant objects.
+
+The five settings apply across the camera clip. Keyframe `haze` to fade the
+effect. At zero haze the volume pass is skipped.
 
 ### Looking at 3D from any side
 
@@ -237,6 +262,21 @@ other displays look the same at every tier. `--view` can't be used with
 `--cache`. The answer has a `view` object with the display and the camera used,
 so you can draw the same view again. A key or value that isn't in this list is
 refused with `invalid_view`.
+
+### Diagnose a slow export
+
+The render and its `--dry-run` both report their current phase on stderr.
+Keep the final result and the diagnostic log separate:
+
+```sh
+vrimmer render cut.vrim out.mp4 --dry-run > rehearsal.json 2> preflight.jsonl
+```
+
+Look for `phase` and `elapsed_ms`. Layout and approval events include real
+`completed` and, where known, `total` counts. Nested composition passes have
+separate totals. These counts are for preparation, not encoded frames: the
+encoder starts later. The app shows those preparation counters in the Export
+sheet. For developer details, see export preflight diagnostics.
 
 ### Approval covers every input
 
@@ -287,8 +327,9 @@ fallbacks are the same as for the app's exports.
   re-encoding; an H.264 render and an HEVC one never share segments. A render
   with `--from`/`--to`, `--audio`, `--transparent`, `--target-mb`, `--no-burn`,
   `--margin` or `--parts` above 1 is rendered in full as before.
-- **What it reports:** `segments_total`, `segments_reused`, `segments_rendered`
-  and `audio_reused`. When the cache can't be used it reports
+- **What it reports:** `segments_total`, `segments_reused` and
+  `segments_rendered`. The sound is not cached: the sound engine renders it for
+  each render and the join copies it in, as a full render's is. When the cache can't be used it reports
   `smart_render_fallback` and renders in full. The output is the same either way.
 - **Where the cache lives:** `~/Library/Caches/com.reikom.vrimmer.cli/smart_render`.
   It is separate from the app's cache, and the system may empty it.
@@ -331,10 +372,11 @@ Times are `1.5`, `1.5s`, `1500ms` or `45f`. A frame count means that frame itsel
 - **Add:** `add_media`, `add_shape`, `add_precomp`, `add_text_clip`, `add_adjustment_layer`, `add_captions`, `add_track`, `add_marker`
 - **Cut:** `split_clips`, `trim_clip`, `ripple_trim_clip`, `delete_clips`, `ripple_delete_clips`, `remove_ranges`, `remove_empty_tracks`, `create_short`
 - **Arrange:** `move_clips`, `nudge_clips`, `duplicate_clips`, `loop_clip`, `swap_clips`, `align_clips`, `slip_clip`, `slide_clip`, `roll_edit`, `precompose`, `decompose`, `reverse_composition`
-- **Look:** `set_clip_properties`, `set_clip_speed`, `set_speed_curve`, `set_clip_framing`, `set_canvas_ratio`, `set_canvas_background`, `set_color`, `set_color_curve`, `auto_color`, `set_effect`, `move_effect`, `remove_effect`, `set_mask`, `add_mask`, `remove_mask`, `set_track_matte`, `set_blend_mode`, `set_clip_transition`, `set_subtitle_style`, `set_track_state`, `set_motion_blur`, `set_echo`, `set_voice_enhance`
+- **Look:** `set_clip_properties`, `set_clip_speed`, `set_speed_curve`, `set_clip_framing`, `set_canvas_ratio`, `crop_canvas`, `resize_canvas`, `set_canvas_background`, `set_color`, `set_color_curve`, `auto_color`, `set_effect`, `move_effect`, `remove_effect`, `set_mask`, `add_mask`, `remove_mask`, `set_track_matte`, `set_blend_mode`, `set_clip_transition`, `set_subtitle_style`, `set_track_state`, `set_motion_blur`, `set_echo`, `set_voice_enhance`
 - **Motion graphics:** `add_text_3d`, `add_particles`, `add_path`, `add_stroke`, `set_stroke`, `set_stroke_key`, `remove_stroke_key`, `list_stroke_presets`, `add_vector_shape`, `add_vector_path`, `extrude_shape`, `set_path_point`, `insert_path_point`, `delete_path_point`, `set_path_point_key`, `remove_path_point_key`, `add_counter`, `add_figure`, `add_chart`, `frame_clips`, `add_camera_2d`, `track_point`, `track_plane`, `set_corner_pin`, `clear_corner_pin`
 - **3D:** `add_model`, `set_model_animation`, `add_character_action`, `set_character_action`, `look_at`, `walk_to`, `get_character`, `set_expression`, `set_face_mapping`, `lip_sync`, `set_viseme_key`, `replace_model_asset`, `add_3d_prop`, `set_layer_3d`, `share_3d`, `add_camera`, `set_camera`, `aim_camera`, `orbit_camera`, `add_light`
 - **Plug-ins:** `set_lut`, `apply_preset`, `follow_path`, `repeat_clip`, `connect_clips`, and `plugin:` names in `add_vector_path` (`svg`), `add_media`, `set_effect` (Metal/Core Image shader effects on Apple, keeping any GLSL shader for a future Vulkan renderer) and `template apply`. Packs are installed with `vrimmer plugin install`, and a pack's tools run with `vrimmer plugin run` (ADR 0011)
+- **Sound:** `set_audio_mix`, `set_audio_quick_mix`, `set_voice_enhance`, `add_audio_effect`, `set_audio_effect`, `move_audio_effect`, `remove_audio_effect`, `set_audio_bus`, `remove_audio_bus`, `set_audio_route`, `set_audio_master`, `list_audio_effects`, `get_audio_mix`, `add_sound`, `add_transition_sounds`
 - **Animate:** `set_keyframe`, `remove_keyframe`, `set_keyframe_curve`, `apply_animation_preset`, `animate_expression`, `parent_clip`, `unlink_clip`
 
 Additional CLI subcommands: `open` and `live` ([Live review](LIVE_REVIEW.md)), `plugin` (`list`/`show`/`validate`/`install`/`remove`/`run`, ADR 0011), `blender` (`discover`/`create`/`update`, [BLENDER.md](BLENDER.md)), and `selects` (footage selects).
@@ -349,6 +391,17 @@ on a model starting at 49,640 ms writes the key at 49,640 ms. Writing that
 property again at the start updates the same key. The previous frame is
 outside the clip and is rejected.
 
+### Keys of the project, and a title's words
+
+Leave `clip_id` out of `set_keyframe`, `remove_keyframe` and
+`set_keyframe_curve` for a setting that belongs to the project, such as
+`track/t2/gain` or `project/background.r`. `get_keyframes` without a
+`clip_id` lists those keys. [Keyframing](KEYFRAMING.md#keys-of-the-project)
+says which settings take keys today.
+
+`data/text/text` and `data/text/fontFamily` take a string as `value`. The
+words or font hold until the next key.
+
 Camera X, Y and Z each allow −20 to 20. Other layers keep their X and Y
 limits. For close-ups, a perspective camera at 10× zoom can see surfaces
 ten times closer than at 1×. Orthographic clipping is unchanged.
@@ -357,7 +410,7 @@ ten times closer than at 1×. Orthographic clipping is unchanged.
 
 | After Effects | Here | Notes |
 | --- | --- | --- |
-| Keyframes and Bezier curves | `set_keyframe`, `set_keyframe_curve`; curves include `back` (one overshoot) and `spring` | Position, scale, rotation, skew, opacity, crop, colour, volume and mask values, each on its own |
+| Keyframes and Bezier curves | `set_keyframe`, `set_keyframe_curve`; curves include `back` (one overshoot) and `spring` | Position, scale, rotation, skew, opacity, crop, colour, volume, masks and [individual clip properties](KEYFRAMING.md), each on its own |
 | Expressions | `animate_expression`, `unlink_clip` | `sin`, `wiggle`, `ease`, `linear`, `bounce`, `value`, `index` and more. See `vrimmer guide expressions`. Live: kept on the clip and worked out as it is drawn, so `value` follows the clip's own keys and `time` follows the clip when moved (ADR 0012). `live: false` bakes it into keys |
 | Audio-driven animation | `animate_expression` with `audio()` or `audioDb()`, live | Follows the loudness of the project's sound, or of `audio_tracks` or `audio_clips`, which are referenced, not copied. `audio()` is 0 to 1, with 1 at the loudest moment and 0 at 48 dB below it. It rises at once and falls over `audio_smoothing_ms`. Each file is measured once with the native core and kept per file, so trimming, moving, muting or swapping the sound changes the animation on the next render or preview, with no need to run it again. `audio_levels` follows other data instead |
 | Animated paths | `add_vector_path` | Any SVG path data, such as icons, logo outlines and borders, drawn fresh every frame, with holes by `fill_rule`. Give several paths and keys on `morph` blend between them, or `morph_ms` steps through them. Outlines line up first so a morph does not twist. Trim, draw-on, fill, stroke and transforms as on shape layers |
@@ -372,6 +425,16 @@ ten times closer than at 1×. Orthographic clipping is unchanged.
 | Solids and shape images | `add_shape` | Solid, rectangle, rounded, ellipse, polygon, star, gradient, vignette, with fill and stroke. Drawn as images, so outlines do not animate. Use `add_vector_shape` for shapes that do |
 | Compositions | `precompose`, `edit_composition`, `add_composition`, `decompose`, `share_3d`, `reverse_composition`, read with `list_compositions` and `get_composition` | Layers moved into a composition kept inside the project. The composition clip moves, fades, scales, tilts, masks and takes effects as one layer, and its sound plays. A mask cuts the composition as one picture, on the screen and as a 3D card. `edit_composition` runs ordinary steps inside it, and every place it is used changes. It is drawn by the export engine with alpha and kept until it changes. `reverse_composition` plays it backwards, its sound too: the drawing is reversed once, keeping its alpha and colour tags, and the clip's trim turns round with it, so the same part shows. A composition cannot place itself. The app precomposes, opens, edits and decomposes them too. OTIO keeps them as nested stacks; FCP XML and EDL lay them out flat. On Apple, a composition the shape of the frame is drawn directly, with no render ahead. In 3D a composition clip chooses: 2D, one flat picture on the screen (the default); a 3D card, one flat picture placed in the camera's world (`set_layer_3d`); or `share_3d`, which puts its own layers in the timeline's scene, seen by its camera, lit by its lights and mixed in depth, as After Effects' Collapse Transformations (ADR 0020). A shared clip draws nothing itself and moves, turns and fades its layers; cameras inside are not used, lights inside only with `use_lights_inside`. Its effects, look, colour, blend, motion blur and echo go onto each layer inside, and a constant speed plays each layer at that speed. A mask, crop, matte, transition, corner pin, speed ramp, reverse, another shape, a speed change with captions, particles, paths or animated text inside, or a look or blend a layer inside has of its own make it one 3D card until removed; `get_clip` says why in `share_3d.drawn_as_card` |
 | Charts | `add_chart`, then `frame_clips` | A line or bar chart from data on a card: title with a pulsing light, subtitle, source, grid and axis labels. The line draws on left to right and bars grow from 0 in turn; `highlight_from` or `highlight_last` colours the recent part, attached to its data. The axis rounds to fit unless `y_min` and `y_max` are given, and a value outside them is refused rather than clipped. `null` is a gap. `data_file` reads values and labels from a CSV or tab-separated file, with `column` to pick one. A plate covers the whole card unless `backdrop` is false, and text grows on small cards so labels stay readable. The card is a composition of ordinary vector, line and text layers, placed by `x`, `y` and `scale`, so it moves as one and opens with `edit_composition`. `frame_clips` moves and scales a set of clips together like a camera, onto one of them with `focus_clip_id`, optionally fading the rest with `dim_others` |
+| Grade layers | `add_grade_layer`, `set_grade`, `remove_grade_layer`, `move_grade_layer`, `copy_grade`, read with `list_color_tools` | Colour corrections in layers on a clip, each with its own curves, wheels and matte. `pick_grade_colors` limits a layer to the colours at points of the picture. `set_grade_windows` limits it to shapes, `gradient` (a straight fade) among them, each softened inward by `feather` and outward by `feather_outer`. `layer_settings: {"matte_subject": 1}` limits it to the person, 2 to the subject: pictures only for now |
+| Grade versions | `save_grade_version`, `switch_grade_version`, `rename_grade_version`, `remove_grade_version`, read with `list_grade_versions` | Several grades kept on one clip, one in use. Each holds the clip's whole grade with its keys |
+| Shared grades | `share_grade`, `use_shared_grade`, `unshare_grade`, `rename_shared_grade`, `remove_shared_grade`, read with `list_shared_grades` | One grade on many clips: a change to it shows on all of them. The grade layer tools take `shared` in place of `clip_ids` to change it. `unshare_grade` gives a clip its own copy. A shared layer's settings take keys without a `clip_id`, at `shared/<grade>/<layer>/<setting>` ([keys of the project](KEYFRAMING.md#keys-of-the-project)) |
+| Paint layers | `add_paint_layer`, `paint_stroke` | A layer to paint on with a brush, over the picture. Its `reveal` draws the strokes on, keyed at `data/paint/reveal`. [PAINT_AND_RETOUCH.md](PAINT_AND_RETOUCH.md) has the coordinates, settings and limits of every brush |
+| Painted limits | `paint_matte`, `set_matte_flood` | Where a grade layer shows, painted with a brush or picked with a wand (pictures only). Dodge, burn and sponge are a layer painted this way |
+| Retouching | `retouch_mark`, `add_retouch_layer`, `set_retouch_layer`, `move_retouch_layer`, `remove_retouch_layer` | Clone, heal, or remove and fill, on pictures and videos, in layers applied before the clip's colour. A video takes 16 marks and no fill |
+| Liquify | `liquify_stroke`, `set_liquify` | Pushes, twirls, pinches or swells the picture with a brush. `amount` is how much of the warp shows |
+| Strokes | `remove_stroke`, read with `get_strokes` | Lists the strokes of a clip and removes one, several or all |
+| Canvas size | `crop_canvas`, `resize_canvas`, `set_canvas_ratio` | `crop_canvas` makes the canvas a box of itself, in pixels, with `angle` to straighten it; everything stays where it was under the box, and a later box can go back out. `resize_canvas` takes `width` and `height`, or `scale`. 3D layers, live links that place a layer and stretched pictures are refused by name when the shape changes |
+| Stills | `export_still` | One frame as a PNG, TIFF, JPEG or HEIC file, the PNG and the TIFF at 8 or 16 bits. The same as `vrimmer frame` |
 | LUTs and looks | `set_lut` | A 3D LUT from a `.cube` file or a pack (`plugin:<pack id>/<name>`) grades video, pictures, compositions and adjustment layers, with `amount` to mix it. The file is copied into the project. `lut: "none"` takes it off |
 | Animation presets | `apply_preset`, or `apply_animation_preset` for the built-in ones | A preset from a pack becomes ordinary keys, from the clip's start or end, offset from where it rests, stretched by `duration_ms` |
 | Pre-compositions | `add_precomp`, `refresh_precomp` | Copies another project in as a composition (live, the default), drawn with its layers every frame, clear where nothing covers it, and placed with `start`, `duration_ms`, `track_id`, `role`, `x`, `y` and `scale`. It follows its source links at every nesting level. `render`, `frame` and `sheet` draw it from the saved projects and list it in `precomps_followed`, without changing your file. The open app brings a saved change in by itself, as one undo step (undone, it stays undone, and the next change of that project is asked about). `refresh_precomp` (or Refresh from project in the composition's inspector) saves the changes into the file wherever the composition is used, keeping the composition's id and replacing the compositions the project placed. `list_compositions` names the project. A missing project keeps its saved copy during automatic refresh. `collapse_3d: true` makes it share 3D. `mode: "baked"` renders the project to a movie instead, opaque unless `transparent` is true (ProRes 4444 with alpha), and is run again by hand. `vrimmer collect` leaves the source project where it is |
@@ -396,6 +459,9 @@ ten times closer than at 1×. Orthographic clipping is unchanged.
 | Brush strokes | `add_brush`, `reveal_clip` | Painted and ripped bars, generated rather than stock: `brush`, `dry` and `torn`, as ordinary image layers. `reveal_clip` paints a picture or video on from one side with keys on a mask. Its moving edge is straight, which is hard to see at normal speed. Put a stroke on its own track and use `set_track_matte` to show footage through it, or `alpha_inverted` to cut a logo out of it |
 | Sound effects | `add_sound`, `add_transition_sounds` | Whoosh, hit, riser, tick and glitch, generated rather than stock, as ordinary audio clips on their own track. `peak_at` puts the loudest moment on a cut. `add_transition_sounds` covers every whip and glitch at once. After a re-cut, run it with `replace`, which also removes generated whooshes, hits and glitches placed by hand that are not on a transition |
 | Audio mix | `set_audio_mix` | Fades and ducking on audio clips, or video with sound. Music ducks under other sound that can be heard, easing down 0.2 seconds before it and back up after. On the music clip, set both `ducking` and `duck_under_sound_effects` to true to include sound effects. The same settings apply in live preview and export |
+| Quick sound settings | `set_audio_quick_mix` | The Audio workspace's quick settings on clips in one step: a sound type (dialogue, music, sfx, ambience), three-band EQ in dB, de-esser, compressor, reverb, delay, normalize, pan and a voice effect |
+| Effect racks | `list_audio_effects`, `add_audio_effect`, `set_audio_effect`, `move_audio_effect`, `remove_audio_effect` | Racks of effects on clips (a video clip's linked sound follows), tracks, buses or the master, played in rack order. `list_audio_effects` gives each effect's parameters with units, ranges and presets; `get_audio_mix` shows every rack. `add_audio_effect` with `origin` marks what a card or script adds, and `remove_audio_effect` with that `origin` takes back exactly those. The canvas, the export, `render` and `render --audio` all play racks; an effect of a type this Vrimmer does not know refuses with `unknown_audio_effects` unless `--allow-unknown-behaviors` leaves it out, and one that only works on a whole file (none yet) always refuses with `audio_effect_not_played` |
+| Buses and routing | `set_audio_bus`, `remove_audio_bus`, `set_audio_route`, `set_audio_master`, `get_audio_mix` | Buses mix what tracks send or play to them, run their own rack and play to the master or another bus; a route that comes back round is refused. `set_audio_route` sets a track's output and its sends (level 0 to 2, before or after the track's volume). Removing a bus takes its sends with it. The canvas, the export and `render` play buses, sends, outputs and the master |
 | Music through cuts | `remove_ranges` with `keep_music` | Leaves music uncut, so it plays through and stops where the edit now ends. `add_media` with `role: music` makes one, as does any audio track with "music" in its label. Otherwise name tracks in `keep_track_ids`. If music is mixed into the narration file, this cannot help: `join_fade_ms` softens the join, but only separate tracks stop the jump |
 | Cut-outs | `add_cutout` | A person, or with `subject: any` whatever stands out, cut from a picture or video frame onto torn paper with a shadow. Becomes a still image layer. With `track: true` on a video, Vision follows the subject and the cut-out's position is keyed to follow it; the picture itself stays a still |
 | Point tracking | `track_point`, `analyze track` | Follows one chosen point of a video clip through every frame and keys another layer's position to it, as After Effects' tracker does. Give the footage (`clip_id`), the point (`x`, `y` on the canvas as the frame shows it, or with `space: footage` on the footage's own picture) at `at_ms`, and the layer (`layer_id`). `mode: pin` puts the layer's centre on the point plus `offset_x`/`offset_y`; `follow` keeps it where it is and moves it as the point moves. It tracks forward to `end_ms` (the default), backward to `start_ms` with `direction: backward`, or both ways with `direction: both`, each defaulting to the ends of the footage or the layer, so the point can be picked on a clear frame mid-shot. A point with detail (a corner, a mark) tracks best; on a plain patch the nearest detail within three patches is followed in its place, keeping the distance between them, and only footage plain all round is refused. Once lost, the search widens each frame until the point is found again. Frames where it is lost between found ones get no key, so the layer glides over them; lost at the start or end of the track, it carries on as it last moved for up to a second, then holds. The keys replace the layer's position keys over that time and are ordinary keys, so they can be edited. The footage's crop (zoom and pan, keyed or not), fit, flips, tilt, warp, morph, skew (keyed or not), scale, turn and place are followed, in the engine's order, and a point cropped out of view is still tracked in the footage, so the layer follows it off the visible picture. Tracking runs while the plan is prepared, offline, with a template match on every frame (`vrimmer_core/src/tracking/`) |

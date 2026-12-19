@@ -11,13 +11,13 @@ and Windows are for the future, so plan, render and check on Apple.
 
 Before its first edit in a conversation, an agent asks the user which route to use, shows what each is good for, and recommends one for the task. If the user has already said, it uses that and doesn't ask again. It asks again only when the task needs something the chosen route can't do.
 
-Every entry point tells agents this. The MCP instructions carry a short form: one line per route, about 500 bytes, read once per conversation. `vrimmer guide` has a short section, and `vrimmer guide routes` gives the full comparison, also as JSON for a program to show. The wording comes from one source, `lib/features/mcp/agent_routes.dart`.
+Every entry point tells agents this. The MCP instructions carry a short form: one line per route, about 500 bytes, read once per conversation. `vrimmer guide` has a short section, and `vrimmer guide routes` gives the full comparison, also as JSON for a program to show. The wording lives in the core's static data, `vrimmer_core/src/mcp/mcp_static_data.inc` and `vrimmer_core/src/cli/cli_static_data.inc`.
 
 All four routes edit through the same validated edit API, with the same checks and one undo step per plan. They differ in reach and cost, not accuracy.
 
 | Route | Good for | Trade-off | Needs | Read |
 | --- | --- | --- | --- | --- |
-| Etto | Token-efficient batches of edits on the open project: compact ECCL plans, small scoped reads, one-line replies, one undo step | Experimental and opt-in; a narrower set of edits; no templates, new media or rendering | The app open, started with `VRIMMER_ETTO=1` (MCP `etto` tool or `/mcp/etto`) | [ETTO.md](ETTO.md) |
+| Etto | Token-efficient batches of edits on the open project: compact ECCL plans, small scoped reads, one-line replies, one undo step | Experimental and opt-in; every edit tool and command, most described a family at a time on request; rendering and file commands need extra grants | The app open, started with `VRIMMER_ETTO=1` (MCP `etto` tool or `/mcp/etto`) | [ETTO.md](ETTO.md) |
 | MCP tools | The full edit vocabulary on the open project: every edit tool, templates, media analysis, footage search, review comments; the user approves each plan or watches Live edits | The most context per turn (about 13.6 KB of tool definitions on every turn) | The app open, with external agents turned on | [MCP.md](MCP.md) |
 | CLI (vrimmer) | `.vrim` files with or without the app; the only route that renders, exports and draws frames and contact sheets; batch edits and media tools | No approval dialog: edits save straight to the project, still validated and undoable | The app's `Contents/Helpers/vrimmer` (or `tool/build_cli.sh` in a checkout); rendering needs macOS | [CLI.md](CLI.md) |
 | Python (vrimmer package) | Building plans and scenes in code: loops, generated steps, reusable style kits | Wraps the CLI: its reach plus Python, and one more layer | Python 3 and the wheel in the agent kit; the CLI for rendering | [PYTHON_SDK.md](PYTHON_SDK.md) |
@@ -120,10 +120,16 @@ in [PROJECT_FORMAT.md](PROJECT_FORMAT.md).
   x, y and z are offsets too, not the 0 to 1 places `add_shape` takes.
   Behavior speeds differ by behavior: `shake` counts `per_second`, most others
   `per_minute`; `add_behavior`'s description lists each one's unit and range.
-- **Render quality:** `set_render_quality` refuses a quality this Vrimmer
-  cannot draw here (`high` and `path_traced` need ray passes it does not have
-  yet), so a project is never left at a quality no frame or render can draw.
+- **Render quality.** Use `set_render_quality` for paused frames and exports.
+  On a Mac with Metal ray tracing support, `high` traces two bounces by default
+  and `path_traced` traces six. Standard remains the default. Unsupported
+  requests report why the device or build cannot draw the chosen tier.
   `add_camera` takes everything `set_camera` takes, `exposure` included.
+- **Stylised materials** can use a [shading graph](KENR_SHADING_GRAPHS.md).
+  Pass `response.kind` as `stylised` and `response.graph` as a complete
+  graph to `add_material`, `set_material` or a custom `apply_look` response.
+  Find the graph inputs and operations in `list_material_presets` under
+  `response_fields`. Send `{"response":{"graph":null}}` to clear it.
 - **Redoing a scene:** `template apply --at T --replace` removes what starts
   inside the old scene's main-track picture, stopping where the next scene on
   any main track starts; `warnings` says when the old picture ran over it.
